@@ -1,0 +1,33 @@
+{
+ "fs": "/run/jgf/cc_fs",
+ "results": {
+  "not read": {
+   "n": 200,
+   "settle": false,
+   "later": 0,
+   "median_ms": 0.0,
+   "max_ms": 0.0
+  },
+  "read": {
+   "n": 200,
+   "settle": false,
+   "later": 200,
+   "median_ms": 2.2235,
+   "max_ms": 6.1366
+  },
+  "read, consumed": {
+   "n": 200,
+   "settle": false,
+   "later": 0,
+   "median_ms": 0.0,
+   "max_ms": 0.0
+  },
+  "read, settled": {
+   "n": 200,
+   "settle": true,
+   "later": 0,
+   "median_ms": 0.0,
+   "max_ms": 0.0
+  }
+ }
+}

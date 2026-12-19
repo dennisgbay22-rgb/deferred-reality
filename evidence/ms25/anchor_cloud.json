@@ -1,0 +1,442 @@
+{
+ "A_identity": {
+  "gate_token_gate_role": {
+   "status": 200,
+   "code": "ok",
+   "ms": 338.5
+  },
+  "wrong_audience": {
+   "status": 400,
+   "code": "InvalidIdentityToken",
+   "ms": 117.1
+  },
+  "expired_290s_ago": {
+   "status": 200,
+   "code": "ok",
+   "ms": 160.7
+  },
+  "expired_310s_ago": {
+   "status": 400,
+   "code": "ExpiredTokenException",
+   "ms": 103.0
+  },
+  "expired_1h_ago": {
+   "status": 400,
+   "code": "ExpiredTokenException",
+   "ms": 142.2
+  },
+  "other_key_same_kid": {
+   "status": 400,
+   "code": "InvalidIdentityToken",
+   "ms": 203.4
+  },
+  "reader_subject_for_gate_role": {
+   "status": 403,
+   "code": "AccessDenied",
+   "ms": 169.8
+  },
+  "gate_subject_for_reader_role": {
+   "status": 403,
+   "code": "AccessDenied",
+   "ms": 188.3
+  },
+  "unknown_subject": {
+   "status": 403,
+   "code": "AccessDenied",
+   "ms": 199.0
+  },
+  "wrong_issuer_claim": {
+   "status": 400,
+   "code": "InvalidIdentityToken",
+   "ms": 141.4
+  },
+  "reader_token_reader_role": {
+   "status": 200,
+   "code": "ok",
+   "ms": 179.3
+  },
+  "long_lived_30d": {
+   "status": 200,
+   "code": "ok",
+   "ms": 173.5
+  },
+  "leeway_s": "expired tokens accepted up to about 300 s past exp (290 s accepted, 310 s refused)",
+  "ok": true
+ },
+ "B_least_privilege": {
+  "gate": [
+   {
+    "op": "CreateLogStream",
+    "allowed": true,
+    "status": 200
+   },
+   {
+    "op": "PutLogEvents",
+    "allowed": true,
+    "status": 200
+   },
+   {
+    "op": "GetLogEvents",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "FilterLogEvents",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "DescribeLogStreams",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "DeleteLogStream",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "DeleteLogGroup",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "PutRetentionPolicy",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "DeleteRetentionPolicy",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "CreateLogGroup",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "PutLogEvents",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "PutSubscriptionFilter",
+    "allowed": false,
+    "status": 400,
+    "code": "ResourceNotFoundException"
+   },
+   {
+    "op": "PutDataProtectionPolicy",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "DescribeLogGroups",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "iam:ListRoles",
+    "allowed": false,
+    "status": 403,
+    "code": "AccessDenied"
+   }
+  ],
+  "reader": [
+   {
+    "op": "FilterLogEvents",
+    "allowed": true,
+    "status": 200
+   },
+   {
+    "op": "DescribeLogStreams",
+    "allowed": true,
+    "status": 200
+   },
+   {
+    "op": "PutLogEvents",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "CreateLogStream",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "DeleteLogStream",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "PutRetentionPolicy",
+    "allowed": false,
+    "status": 400,
+    "code": "AccessDeniedException"
+   },
+   {
+    "op": "iam:ListRoles",
+    "allowed": false,
+    "status": 403,
+    "code": "AccessDenied"
+   }
+  ],
+  "ok": true
+ },
+ "D_tamper": {
+  "faithful": {
+   "events": 7,
+   "heads": 6,
+   "signatures_bad": [],
+   "equivocation": [],
+   "rewritten": [],
+   "unanchored": [],
+   "backdated": [],
+   "silences": [],
+   "chain_ok": true,
+   "ok": true
+  },
+  "rewritten_same_key": {
+   "events": 7,
+   "heads": 6,
+   "signatures_bad": [],
+   "equivocation": [],
+   "rewritten": [
+    3,
+    4,
+    5
+   ],
+   "unanchored": [],
+   "backdated": [],
+   "silences": [],
+   "chain_ok": true,
+   "ok": false
+  },
+  "resigned_new_key_old_pub": {
+   "events": 7,
+   "heads": 6,
+   "signatures_bad": [],
+   "equivocation": [],
+   "rewritten": [],
+   "unanchored": [],
+   "backdated": [],
+   "silences": [],
+   "chain_ok": false,
+   "ok": false,
+   "chain_error": ""
+  },
+  "resigned_new_key_new_pub": {
+   "events": 7,
+   "heads": 0,
+   "signatures_bad": [],
+   "equivocation": [],
+   "rewritten": [],
+   "unanchored": [
+    {
+     "seq": 0,
+     "episode": "ep-0"
+    },
+    {
+     "seq": 1,
+     "episode": "ep-1"
+    },
+    {
+     "seq": 2,
+     "episode": "ep-2"
+    },
+    {
+     "seq": 3,
+     "episode": "ep-3"
+    },
+    {
+     "seq": 4,
+     "episode": "ep-4"
+    },
+    {
+     "seq": 5,
+     "episode": "ep-5"
+    }
+   ],
+   "backdated": [],
+   "silences": [],
+   "chain_ok": true,
+   "ok": false
+  },
+  "truncated": {
+   "events": 7,
+   "heads": 6,
+   "signatures_bad": [],
+   "equivocation": [],
+   "rewritten": [
+    4,
+    5
+   ],
+   "unanchored": [],
+   "backdated": [],
+   "silences": [],
+   "chain_ok": true,
+   "ok": false
+  },
+  "unanchored_audit": {
+   "events": 7,
+   "heads": 6,
+   "signatures_bad": [],
+   "equivocation": [],
+   "rewritten": [],
+   "unanchored": [
+    {
+     "seq": 6,
+     "episode": "ep-6"
+    }
+   ],
+   "backdated": [],
+   "silences": [],
+   "chain_ok": true,
+   "ok": false
+  },
+  "backdated_visible_after_s": 144.2,
+  "equivocation_forgery_backdating": {
+   "events": 10,
+   "heads": 8,
+   "signatures_bad": [
+    5
+   ],
+   "equivocation": [
+    {
+     "seq": 2,
+     "hashes": [
+      "+T9T3b893lMDxnTGTPGw54e9ddEx6NxeuGZqTItFqcE=",
+      "dPjb1ePIRmh3qDX0TJmqrO64zWA9UgW2QnE98tedL+8="
+     ]
+    }
+   ],
+   "rewritten": [],
+   "unanchored": [],
+   "backdated": [
+    {
+     "seq": 0,
+     "kind": "heartbeat",
+     "skew_ms": 864000114
+    }
+   ],
+   "silences": [],
+   "chain_ok": true,
+   "ok": false
+  },
+  "silence": {
+   "events": 5,
+   "heads": 0,
+   "signatures_bad": [],
+   "equivocation": [],
+   "rewritten": [],
+   "unanchored": [
+    {
+     "seq": 0,
+     "episode": "ep-0"
+    },
+    {
+     "seq": 1,
+     "episode": "ep-1"
+    },
+    {
+     "seq": 2,
+     "episode": "ep-2"
+    },
+    {
+     "seq": 3,
+     "episode": "ep-3"
+    },
+    {
+     "seq": 4,
+     "episode": "ep-4"
+    },
+    {
+     "seq": 5,
+     "episode": "ep-5"
+    }
+   ],
+   "backdated": [],
+   "silences": [
+    {
+     "from_ms": 1797596656284,
+     "to_ms": 1797596711661,
+     "s": 55.4
+    }
+   ],
+   "chain_ok": true,
+   "ok": false
+  },
+  "found": {
+   "faithful_ok": true,
+   "rewritten": [
+    3,
+    4,
+    5
+   ],
+   "resigned_old_pub_chain_ok": false,
+   "resigned_new_pub_unanchored": 6,
+   "truncated": [
+    4,
+    5
+   ],
+   "unanchored": [
+    {
+     "seq": 6,
+     "episode": "ep-6"
+    }
+   ],
+   "equivocation": [
+    {
+     "seq": 2,
+     "hashes": [
+      "+T9T3b893lMDxnTGTPGw54e9ddEx6NxeuGZqTItFqcE=",
+      "dPjb1ePIRmh3qDX0TJmqrO64zWA9UgW2QnE98tedL+8="
+     ]
+    }
+   ],
+   "bad_signatures": [
+    5
+   ],
+   "backdated": [
+    {
+     "seq": 0,
+     "kind": "heartbeat",
+     "skew_ms": 864000114
+    }
+   ],
+   "silences": [
+    {
+     "from_ms": 1797596656284,
+     "to_ms": 1797596711661,
+     "s": 55.4
+    }
+   ]
+  },
+  "ok": true,
+  "first_read_visible_s": 1.2
+ },
+ "E_cost": {
+  "heads": 100,
+  "ms_median": 165.8,
+  "ms_p95": 191.5,
+  "ms_max": 352.7,
+  "visible_s_median": 1.17,
+  "visible_s_max": 1.84,
+  "credential_exchange_ms": 338.5
+ }
+}

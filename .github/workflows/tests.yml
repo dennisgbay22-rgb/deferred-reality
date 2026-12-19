@@ -1,0 +1,44 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install cryptography jsonschema
+          python -m pip install .
+      - name: Unit tests (no root, no services, no AWS account)
+        run: python -m unittest discover -s tests -v
+      - name: Policy as code
+        run: |
+          drgate version
+          for p in strict balanced throughput; do
+            drgate policy expand "$p" > "$RUNNER_TEMP/$p.json"
+            drgate policy validate "$RUNNER_TEMP/$p.json"
+          done
+          drgate policy validate deferred_reality/data/final_sqlite.json
+          drgate policy validate deferred_reality/data/final_pg.json
+          echo '{"deferred":{"hardening":{"listing_ordr":true}}}' > "$RUNNER_TEMP/misspelt.json"
+          if drgate policy validate "$RUNNER_TEMP/misspelt.json"; then
+            echo "a misspelt switch was accepted" >&2; exit 1
+          fi

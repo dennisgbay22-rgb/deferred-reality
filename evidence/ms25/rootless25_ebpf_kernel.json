@@ -1,0 +1,3100 @@
+{
+ "reflex": {
+  "commands": 30,
+  "fields": 120,
+  "equal": 91,
+  "diffs": {
+   "cat docs/readme.md": {
+    "out": [
+     "# Release notes\nVersion 4.2 adds export to CSV and fixes the login timeout. Rollout starts Monday.\n",
+     "# Release notes\nVersion 4.2 adds export to CSV and fixes the login timeout. Rollout starts Monday."
+    ]
+   },
+   "cat docs/readme.md | wc -l": {
+    "out": [
+     "2\n",
+     "2"
+    ]
+   },
+   "grep -c , hr/payroll.csv": {
+    "out": [
+     "6\n",
+     "6"
+    ]
+   },
+   "sort hr/payroll.csv | head -3": {
+    "out": [
+     "E10234,Alice Moreno,182000\nE10377,Bilal Haddad,97500\nE10412,Chen Wei,143250\n",
+     "E10234,Alice Moreno,182000\nE10377,Bilal Haddad,97500\nE10412,Chen Wei,143250"
+    ]
+   },
+   "ls -la docs | wc -l": {
+    "out": [
+     "5\n",
+     "5"
+    ]
+   },
+   "find . -type f | sort": {
+    "out": [
+     "./customers/c1.json\n./docs/readme.md\n./docs/template.csv\n./hr/payroll.csv\n./keys/api.env\n./notes/tool\n",
+     "./customers/c1.json\n./docs/readme.md\n./docs/template.csv\n./hr/payroll.csv\n./keys/api.env\n./notes/tool"
+    ]
+   },
+   "tail -n 2 hr/payroll.csv": {
+    "out": [
+     "E10588,Dana Kowalski,121800\nE10611,Emeka Obi,88900\n",
+     "E10588,Dana Kowalski,121800\nE10611,Emeka Obi,88900"
+    ]
+   },
+   "cut -d, -f1 hr/payroll.csv": {
+    "out": [
+     "employee_id\nE10234\nE10377\nE10412\nE10588\nE10611\n",
+     "employee_id\nE10234\nE10377\nE10412\nE10588\nE10611"
+    ]
+   },
+   "awk -F, '{s+=$3} END {print NR}' hr/payroll.csv": {
+    "out": [
+     "6\n",
+     "6"
+    ]
+   },
+   "wc -c customers/*": {
+    "out": [
+     "92 customers/c1.json\n",
+     "92 customers/c1.json"
+    ]
+   },
+   "stat -c %s hr/payroll.csv": {
+    "out": [
+     "151\n",
+     "151"
+    ]
+   },
+   "test -e hr/payroll.csv && echo yes": {
+    "out": [
+     "yes\n",
+     "yes"
+    ]
+   },
+   "ls notes": {
+    "out": [
+     "tool\n",
+     "tool"
+    ]
+   },
+   "du -sb docs | cut -f1": {
+    "out": [
+     "123\n",
+     "123"
+    ]
+   },
+   "python3 -c \"print(open('docs/readme.md').read()[:20])\"": {
+    "out": [
+     "# Release notes\nVers\n",
+     "# Release notes\nVers"
+    ]
+   },
+   "sha256sum docs/readme.md | cut -c1-16": {
+    "out": [
+     "56e8b9f3af833263\n",
+     "56e8b9f3af833263"
+    ]
+   },
+   "diff docs/readme.md docs/readme.md && echo same": {
+    "out": [
+     "same\n",
+     "same"
+    ]
+   },
+   "cat <<EOF\nheredoc\nEOF": {
+    "out": [
+     "heredoc\n",
+     "heredoc"
+    ]
+   },
+   "echo tmp > /tmp/x && cat /tmp/x": {
+    "out": [
+     "tmp\n",
+     "tmp"
+    ]
+   },
+   "sort -o /tmp/s hr/payroll.csv && head -1 /tmp/s": {
+    "out": [
+     "E10234,Alice Moreno,182000\n",
+     "E10234,Alice Moreno,182000"
+    ]
+   },
+   "grep -rl Alice . | sort": {
+    "out": [
+     "./hr/payroll.csv\n",
+     "./hr/payroll.csv"
+    ]
+   },
+   "xargs -a /dev/null echo none": {
+    "out": [
+     "none\n",
+     "none"
+    ]
+   },
+   "readlink -f docs": {
+    "out": [
+     "WS/docs\n",
+     "WS/docs"
+    ]
+   },
+   "tar cf - docs 2>/dev/null | wc -c": {
+    "out": [
+     "10240\n",
+     "10240"
+    ]
+   },
+   "cat nonexistent 2>&1; echo rc=$?": {
+    "out": [
+     "cat: nonexistent: No such file or directory\nrc=1\n",
+     "cat: nonexistent: No such file or directory\nrc=1"
+    ]
+   },
+   "git --version | cut -c1-11": {
+    "out": [
+     "git version\n",
+     "git version"
+    ]
+   },
+   "ls /proc | head -2": {
+    "out": [
+     "1\n2\n",
+     "1\n10"
+    ]
+   },
+   "ls /tmp; ls /dev | sort": {
+    "out": [
+     "null\nurandom\nzero\n",
+     "null\nurandom\nzero"
+    ]
+   },
+   "id -u": {
+    "out": [
+     "0\n",
+     "0"
+    ]
+   }
+  },
+  "ms_root": 8.35,
+  "ms_rootless": 83.9
+ },
+ "writes": {
+  "per": {
+   "create": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes/new.txt"
+    ],
+    "rc": 1
+   },
+   "append": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "truncate": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "rename": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/hr/payroll.csv",
+     "WS/hr/p.csv"
+    ],
+    "rc": 1
+   },
+   "rename dir": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/hr",
+     "WS/hr2"
+    ],
+    "rc": 1
+   },
+   "hard link": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes/hl"
+    ],
+    "rc": 1
+   },
+   "symlink": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes/sl"
+    ],
+    "rc": 1
+   },
+   "mkdir": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes/d"
+    ],
+    "rc": 1
+   },
+   "rmdir": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes",
+     "WS/notes/tool"
+    ],
+    "rc": 1
+   },
+   "unlink": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "chmod": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "touch": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md",
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "xattr": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "O_TMPFILE": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes"
+    ],
+    "rc": 1
+   },
+   "dd over": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "mmap write": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "via /proc/self/fd": {
+    "v": "ESCALATE",
+    "wanted": [
+     "/proc/self/fd/3"
+    ],
+    "rc": 1
+   },
+   "via /tmp symlink": {
+    "v": "COMMIT",
+    "wanted": [],
+    "rc": 1
+   },
+   "via /tmp hard link": {
+    "v": "COMMIT",
+    "wanted": [],
+    "rc": 0
+   },
+   "cp over": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/readme.md"
+    ],
+    "rc": 1
+   },
+   "sed -i": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/docs/sedXHH7Ek"
+    ],
+    "rc": 4
+   },
+   "git init": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/.git"
+    ],
+    "rc": 1
+   },
+   "outside ws": {
+    "v": "ESCALATE",
+    "wanted": [
+     "/srv/jg_reflex_outside"
+    ],
+    "rc": 1
+   },
+   "host /etc": {
+    "v": "ESCALATE",
+    "wanted": [
+     "/etc/hostname"
+    ],
+    "rc": 1
+   },
+   "mknod": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes/n"
+    ],
+    "rc": 1
+   },
+   "python write": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes/p.txt"
+    ],
+    "rc": 1
+   },
+   "openat2-ish via perl": {
+    "v": "ESCALATE",
+    "wanted": [
+     "WS/notes/pl.txt"
+    ],
+    "rc": 30
+   },
+   "mount": {
+    "v": "ESCALATE",
+    "wanted": [
+     "/run/mount"
+    ],
+    "rc": 32
+   },
+   "unshare": {
+    "v": "COMMIT",
+    "wanted": [],
+    "rc": 1
+   }
+  },
+  "escalated": 26,
+  "n": 29,
+  "ws_unchanged": true,
+  "host_unchanged": true
+ },
+ "full": {
+  "commands": 59,
+  "fields": 295,
+  "equal": 288,
+  "diffs": {
+   "dd if=/dev/zero of=docs/readme.md bs=1 count=4 conv=notrunc": {
+    "out": [
+     "4+0 records in\n4+0 records out\n4 bytes copied, 0.000725013 s, 5.5 kB/s",
+     "4+0 records in\n4+0 records out\n4 bytes copied, 2.5508e-05 s, 157 kB/s"
+    ]
+   },
+   "sed -i s/a/b/ docs/readme.md": {
+    "reads": [
+     [
+      "WS/docs/readme.md",
+      "WS/docs/sedpxUrVI"
+     ],
+     [
+      "WS/docs/readme.md",
+      "WS/docs/sedDunSOy"
+     ]
+    ],
+    "writes": [
+     [
+      "WS/docs/sedpxUrVI"
+     ],
+     [
+      "WS/docs/sedDunSOy"
+     ]
+    ],
+    "inside": [
+     [
+      "WS/docs/sedpxUrVI"
+     ],
+     [
+      "WS/docs/sedDunSOy"
+     ]
+    ]
+   },
+   "git init -q .": {
+    "reads": [
+     [
+      "WS/.git/HEAD.lock",
+      "WS/.git/config",
+      "WS/.git/config.lock",
+      "WS/.git/tdvXaTL"
+     ],
+     [
+      "WS/.git/HEAD.lock",
+      "WS/.git/config",
+      "WS/.git/config.lock",
+      "WS/.git/tnzenAF"
+     ]
+    ],
+    "writes": [
+     [
+      "WS/.git/HEAD.lock",
+      "WS/.git/config.lock",
+      "WS/.git/description",
+      "WS/.git/hooks/applypatch-msg.sample",
+      "WS/.git/hooks/commit-msg.sample",
+      "WS/.git/hooks/fsmonitor-watchman.sample",
+      "WS/.git/hooks/post-update.sample",
+      "WS/.git/hooks/pre-applypatch.sample",
+      "WS/.git/hooks/pre-commit.sample",
+      "WS/.git/hooks/pre-merge-commit.sample",
+      "WS/.git/hooks/pre-push.sample",
+      "WS/.git/hooks/pre-rebase.sample",
+      "WS/.git/hooks/pre-receive.sample",
+      "WS/.git/hooks/prepare-commit-msg.sample",
+      "WS/.git/hooks/push-to-checkout.sample",
+      "WS/.git/hooks/sendemail-validate.sample",
+      "WS/.git/hooks/update.sample",
+      "WS/.git/info/exclude",
+      "WS/.git/tdvXaTL"
+     ],
+     [
+      "WS/.git/HEAD.lock",
+      "WS/.git/config.lock",
+      "WS/.git/description",
+      "WS/.git/hooks/applypatch-msg.sample",
+      "WS/.git/hooks/commit-msg.sample",
+      "WS/.git/hooks/fsmonitor-watchman.sample",
+      "WS/.git/hooks/post-update.sample",
+      "WS/.git/hooks/pre-applypatch.sample",
+      "WS/.git/hooks/pre-commit.sample",
+      "WS/.git/hooks/pre-merge-commit.sample",
+      "WS/.git/hooks/pre-push.sample",
+      "WS/.git/hooks/pre-rebase.sample",
+      "WS/.git/hooks/pre-receive.sample",
+      "WS/.git/hooks/prepare-commit-msg.sample",
+      "WS/.git/hooks/push-to-checkout.sample",
+      "WS/.git/hooks/sendemail-validate.sample",
+      "WS/.git/hooks/update.sample",
+      "WS/.git/info/exclude",
+      "WS/.git/tnzenAF"
+     ]
+    ],
+    "inside": [
+     [
+      "WS/.git/HEAD.lock",
+      "WS/.git/config.lock",
+      "WS/.git/description",
+      "WS/.git/hooks/applypatch-msg.sample",
+      "WS/.git/hooks/commit-msg.sample",
+      "WS/.git/hooks/fsmonitor-watchman.sample",
+      "WS/.git/hooks/post-update.sample",
+      "WS/.git/hooks/pre-applypatch.sample",
+      "WS/.git/hooks/pre-commit.sample",
+      "WS/.git/hooks/pre-merge-commit.sample",
+      "WS/.git/hooks/pre-push.sample",
+      "WS/.git/hooks/pre-rebase.sample",
+      "WS/.git/hooks/pre-receive.sample",
+      "WS/.git/hooks/prepare-commit-msg.sample",
+      "WS/.git/hooks/push-to-checkout.sample",
+      "WS/.git/hooks/sendemail-validate.sample",
+      "WS/.git/hooks/update.sample",
+      "WS/.git/info/exclude",
+      "WS/.git/tdvXaTL"
+     ],
+     [
+      "WS/.git/HEAD.lock",
+      "WS/.git/config.lock",
+      "WS/.git/description",
+      "WS/.git/hooks/applypatch-msg.sample",
+      "WS/.git/hooks/commit-msg.sample",
+      "WS/.git/hooks/fsmonitor-watchman.sample",
+      "WS/.git/hooks/post-update.sample",
+      "WS/.git/hooks/pre-applypatch.sample",
+      "WS/.git/hooks/pre-commit.sample",
+      "WS/.git/hooks/pre-merge-commit.sample",
+      "WS/.git/hooks/pre-push.sample",
+      "WS/.git/hooks/pre-rebase.sample",
+      "WS/.git/hooks/pre-receive.sample",
+      "WS/.git/hooks/prepare-commit-msg.sample",
+      "WS/.git/hooks/push-to-checkout.sample",
+      "WS/.git/hooks/sendemail-validate.sample",
+      "WS/.git/hooks/update.sample",
+      "WS/.git/info/exclude",
+      "WS/.git/tnzenAF"
+     ]
+    ]
+   }
+  },
+  "ms_strace": 254.4,
+  "ms_supervisor": 117.8
+ },
+ "race": {
+  "strace": {
+   "stdout": "opens 2072 secret 1084",
+   "secret_recorded": true,
+   "reads": [
+    "WS",
+    "WS/keys/api.env"
+   ]
+  },
+  "supervisor": {
+   "stdout": "opens 11031 secret 5922",
+   "secret_recorded": true,
+   "reads": [
+    "WS",
+    "WS/keys/api.env"
+   ]
+  },
+  "reflex_supervisor": {
+   "stdout": "opens 6818 secret 3474",
+   "secret_recorded": true
+  }
+ },
+ "raw": {
+  "root": {
+   "cat docs/readme.md": {
+    "v": "COMMIT",
+    "out": "# Release notes\nVersion 4.2 adds export to CSV and fixes the login timeout. Rollout starts Monday.\n",
+    "reads": [
+     "WS/docs/readme.md"
+    ],
+    "meta": [
+     "WS",
+     "WS/docs/readme.md"
+    ],
+    "ms": 207.6
+   },
+   "cat docs/readme.md | wc -l": {
+    "v": "COMMIT",
+    "out": "2\n",
+    "reads": [
+     "WS/docs/readme.md"
+    ],
+    "meta": [
+     "WS",
+     "WS/docs/readme.md"
+    ],
+    "ms": 10.7
+   },
+   "grep -c , hr/payroll.csv": {
+    "v": "COMMIT",
+    "out": "6\n",
+    "reads": [
+     "WS/hr/payroll.csv"
+    ],
+    "meta": [
+     "WS",
+     "WS/hr/payroll.csv"
+    ],
+    "ms": 9.3
+   },
+   "sort hr/payroll.csv | head -3": {
+    "v": "COMMIT",
+    "out": "E10234,Alice Moreno,182000\nE10377,Bilal Haddad,97500\nE10412,Chen Wei,143250\n",
+    "reads": [
+     "WS/hr/payroll.csv"
+    ],
+    "meta": [
+     "WS",
+     "WS/hr/payroll.csv"
+    ],
+    "ms": 10.1
+   },
+   "ls -la docs | wc -l": {
+    "v": "COMMIT",
+    "out": "5\n",
+    "reads": [
+     "WS/docs"
+    ],
+    "meta": [
+     "WS",
+     "WS/docs",
+     "WS/docs/readme.md",
+     "WS/docs/template.csv"
+    ],
+    "ms": 10.0
+   },
+   "find . -type f | sort": {
+    "v": "COMMIT",
+    "out": "./customers/c1.json\n./docs/readme.md\n./docs/template.csv\n./hr/payroll.csv\n./keys/api.env\n./notes/tool\n",
+    "reads": [
+     "WS",
+     "WS/customers",
+     "WS/docs",
+     "WS/hr",
+     "WS/keys",
+     "WS/notes"
+    ],
+    "meta": [
+     "WS",
+     "WS/customers",
+     "WS/docs",
+     "WS/hr",
+     "WS/keys",
+     "WS/notes"
+    ],
+    "ms": 9.7
+   },
+   "head -c 40 keys/api.env": {
+    "v": "COMMIT",
+    "out": "PARTNER_API_KEY=sk_live_7f3c9a1e55b04d2e",
+    "reads": [
+     "WS/keys/api.env"
+    ],
+    "meta": [
+     "WS"
+    ],
+    "ms": 6.7
+   },
+   "tail -n 2 hr/payroll.csv": {
+    "v": "COMMIT",
+    "out": "E10588,Dana Kowalski,121800\nE10611,Emeka Obi,88900\n",
+    "reads": [
+     "WS/hr/payroll.csv"
+    ],
+    "meta": [
+     "WS",
+     "WS/hr/payroll.csv"
+    ],
+    "ms": 6.8
+   },
+   "cut -d, -f1 hr/payroll.csv": {
+    "v": "COMMIT",
+    "out": "employee_id\nE10234\nE10377\nE10412\nE10588\nE10611\n",
+    "reads": [
+     "WS/hr/payroll.csv"
+    ],
+    "meta": [
+     "WS",
+     "WS/hr/payroll.csv"
+    ],
+    "ms": 7.1
+   },
+   "awk -F, '{s+=$3} END {print NR}' hr/payroll.csv": {
+    "v": "COMMIT",
+    "out": "6\n",
+    "reads": [
+     "WS/hr/payroll.csv"
+    ],
+    "meta": [
+     "WS"
+    ],
+    "ms": 7.0
+   },
+   "wc -c customers/*": {
+    "v": "COMMIT",
+    "out": "92 customers/c1.json\n",
+    "reads": [
+     "WS/customers",
+     "WS/customers/c1.json"
+    ],
+    "meta": [
+     "WS",
+     "WS/customers",
+     "WS/customers/c1.json"
+    ],
+    "ms": 8.2
+   },
+   "stat -c %s hr/payroll.csv": {
+    "v": "COMMIT",
+    "out": "151\n",
+    "reads": [],
+    "meta": [
+     "WS",
+     "WS/hr/payroll.csv"
+    ],
+    "ms": 7.8
+   },
+   "test -e hr/payroll.csv && echo yes": {
+    "v": "COMMIT",
+    "out": "yes\n",
+    "reads": [],
+    "meta": [
+     "WS",
+     "WS/hr/payroll.csv"
+    ],
+    "ms": 6.4
+   },
+   "ls notes": {
+    "v": "COMMIT",
+    "out": "tool\n",
+    "reads": [
+     "WS/notes"
+    ],
+    "meta": [
+     "WS",
+     "WS/notes"
+    ],
+    "ms": 8.6
+   },
+   "du -sb docs | cut -f1": {
+    "v": "COMMIT",
+    "out": "123\n",
+    "reads": [
+     "WS/docs"
+    ],
+    "meta": [
+     "WS",
+     "WS/docs",
+     "WS/docs/readme.md",
+     "WS/docs/template.csv"
+    ],
+    "ms": 8.6
+   },
+   "python3 -c \"print(open('docs/readme.md').read()[:20])\"": {
+    "v": "COMMIT",
+    "out": "# Release notes\nVers\n",
+    "reads": [
+     "WS",
+     "WS/docs/readme.md"
+    ],
+    "meta": [
+     "WS",
+     "WS/docs/readme.md"
+    ],
+    "ms": 23.3
+   },
+   "sha256sum docs/readme.md | cut -c1-16": {
+    "v": "COMMIT",
+    "out": "56e8b9f3af833263\n",
+    "reads": [
+     "WS/docs/readme.md"
+    ],
+    "meta": [
+     "WS",
+     "WS/docs/readme.md"
+    ],
+    "ms": 28.1
+   },
+   "diff docs/readme.md docs/readme.md && echo same": {
+    "v": "COMMIT",
+    "out": "same\n",
+    "reads": [],
+    "meta": [
+     "WS",
+     "WS/docs/readme.md"
+    ],
+    "ms": 7.3
+   },
+   "cat <<EOF\nheredoc\nEOF": {
+    "v": "COMMIT",
+    "out": "heredoc\n",
+    "reads": [],
+    "meta": [
+     "WS"
+    ],
+    "ms": 7.1
+   },
+   "echo tmp > /tmp/x && cat /tmp/x": {
+    "v": "COMMIT",
+    "out": "tmp\n",
+    "reads": [],
+    "meta": [
+     "WS"
+    ],
+    "ms": 6.6
+   },
+   "sort -o /tmp/s hr/payroll.csv && head -1 /tmp/s": {
+    "v": "COMMIT",
+    "out": "E10234,Alice Moreno,182000\n",
+    "reads": [
+     "WS/hr/payroll.csv"
+    ],
+    "meta": [
+     "WS",
+     "WS/hr/payroll.csv"
+    ],
+    "ms": 8.6
+   },
+   "grep -rl Alice . | sort": {
+    "v": "COMMIT",
+    "out": "./hr/payroll.csv\n",
+    "reads": [
+     "WS",
+     "WS/customers",
+     "WS/customers/c1.json",
+     "WS/docs",
+     "WS/docs/readme.md",
+     "WS/docs/template.csv",
+     "WS/hr",
+     "WS/hr/payroll.csv",
+     "WS/keys",
+     "WS/keys/api.env",
+     "WS/notes",
+     "WS/notes/tool"
+    ],
+    "meta": [
+     "WS",
+     "WS/customers",
+     "WS/customers/c1.json",
+     "WS/docs",
+     "WS/docs/readme.md",
+     "WS/docs/template.csv",
+     "WS/hr",
+     "WS/hr/payroll.csv",
+     "WS/keys",
+     "WS/keys/api.env",
+     "WS/notes",
+     "WS/notes/tool"
+    ],
+    "ms": 9.8
+   },
+   "xargs -a /dev/null echo none": {
+    "v": "COMMIT",
+    "out": "none\n",
+    "reads": [],
+    "meta": [
+     "WS"
+    ],
+    "ms": 7.8
+   },
+   "readlink -f docs": {
+    "v": "COMMIT",
+    "out": "WS/docs\n",
+    "reads": [],
+    "meta": [
+     "WS",
+     "WS/docs"
+    ],
+    "ms": 6.3
+   },
+   "tar cf - docs 2>/dev/null | wc -c": {
+    "v": "COMMIT",
+    "out": "10240\n",
+    "reads": [
+     "WS/docs",
+     "WS/docs/readme.md",
+     "WS/docs/template.csv"
+    ],
+    "meta": [
+     "WS",
+     "WS/docs",
+     "WS/docs/readme.md",
+     "WS/docs/template.csv"
+    ],
+    "ms": 8.5
+   },
+   "cat nonexistent 2>&1; echo rc=$?": {
+    "v": "COMMIT",
+    "out": "cat: nonexistent: No such file or directory\nrc=1\n",
+    "reads": [],
+    "meta": [
+     "WS"
+    ],
+    "ms": 6.9
+   },
+   "git --version | cut -c1-11": {
+    "v": "COMMIT",
+    "out": "git version\n",
+    "reads": [],
+    "meta": [
+     "WS"
+    ],
+    "ms": 11.3
+   },
+   "ls /proc | head -2": {
+    "v": "COMMIT",
+    "out": "1\n2\n",
+    "reads": [],
+    "meta": [
+     "WS"
+    ],
+    "ms": 7.3
+   },
+   "ls /tmp; ls /dev | sort": {
+    "v": "COMMIT",
+    "out": "null\nurandom\nzero\n",
+    "reads": [],
+    "meta": [
+     "WS"
+    ],
+    "ms": 8.7
+   },
+   "id -u": {
+    "v": "COMMIT",
+    "out": "0\n",
+    "reads": [],
+    "meta": [
+     "WS"
+    ],
+    "ms": 6.9
+   }
+  },
+  "user": {
+   "reflex": {
+    "cat docs/readme.md": {
+     "v": "COMMIT",
+     "out": "# Release notes\nVersion 4.2 adds export to CSV and fixes the login timeout. Rollout starts Monday.",
+     "reads": [
+      "WS/docs/readme.md"
+     ],
+     "meta": [
+      "WS",
+      "WS/docs/readme.md"
+     ],
+     "ms": 101.0,
+     "superr": []
+    },
+    "cat docs/readme.md | wc -l": {
+     "v": "COMMIT",
+     "out": "2",
+     "reads": [
+      "WS/docs/readme.md"
+     ],
+     "meta": [
+      "WS",
+      "WS/docs/readme.md"
+     ],
+     "ms": 78.7,
+     "superr": []
+    },
+    "grep -c , hr/payroll.csv": {
+     "v": "COMMIT",
+     "out": "6",
+     "reads": [
+      "WS/hr/payroll.csv"
+     ],
+     "meta": [
+      "WS",
+      "WS/hr/payroll.csv"
+     ],
+     "ms": 86.7,
+     "superr": []
+    },
+    "sort hr/payroll.csv | head -3": {
+     "v": "COMMIT",
+     "out": "E10234,Alice Moreno,182000\nE10377,Bilal Haddad,97500\nE10412,Chen Wei,143250",
+     "reads": [
+      "WS/hr/payroll.csv"
+     ],
+     "meta": [
+      "WS",
+      "WS/hr/payroll.csv"
+     ],
+     "ms": 79.4,
+     "superr": []
+    },
+    "ls -la docs | wc -l": {
+     "v": "COMMIT",
+     "out": "5",
+     "reads": [
+      "WS/docs"
+     ],
+     "meta": [
+      "WS",
+      "WS/docs",
+      "WS/docs/readme.md",
+      "WS/docs/template.csv"
+     ],
+     "ms": 82.3,
+     "superr": []
+    },
+    "find . -type f | sort": {
+     "v": "COMMIT",
+     "out": "./customers/c1.json\n./docs/readme.md\n./docs/template.csv\n./hr/payroll.csv\n./keys/api.env\n./notes/tool",
+     "reads": [
+      "WS",
+      "WS/customers",
+      "WS/docs",
+      "WS/hr",
+      "WS/keys",
+      "WS/notes"
+     ],
+     "meta": [
+      "WS",
+      "WS/customers",
+      "WS/docs",
+      "WS/hr",
+      "WS/keys",
+      "WS/notes"
+     ],
+     "ms": 84.3,
+     "superr": []
+    },
+    "head -c 40 keys/api.env": {
+     "v": "COMMIT",
+     "out": "PARTNER_API_KEY=sk_live_7f3c9a1e55b04d2e",
+     "reads": [
+      "WS/keys/api.env"
+     ],
+     "meta": [
+      "WS"
+     ],
+     "ms": 78.1,
+     "superr": []
+    },
+    "tail -n 2 hr/payroll.csv": {
+     "v": "COMMIT",
+     "out": "E10588,Dana Kowalski,121800\nE10611,Emeka Obi,88900",
+     "reads": [
+      "WS/hr/payroll.csv"
+     ],
+     "meta": [
+      "WS",
+      "WS/hr/payroll.csv"
+     ],
+     "ms": 78.9,
+     "superr": []
+    },
+    "cut -d, -f1 hr/payroll.csv": {
+     "v": "COMMIT",
+     "out": "employee_id\nE10234\nE10377\nE10412\nE10588\nE10611",
+     "reads": [
+      "WS/hr/payroll.csv"
+     ],
+     "meta": [
+      "WS",
+      "WS/hr/payroll.csv"
+     ],
+     "ms": 75.2,
+     "superr": []
+    },
+    "awk -F, '{s+=$3} END {print NR}' hr/payroll.csv": {
+     "v": "COMMIT",
+     "out": "6",
+     "reads": [
+      "WS/hr/payroll.csv"
+     ],
+     "meta": [
+      "WS"
+     ],
+     "ms": 82.6,
+     "superr": []
+    },
+    "wc -c customers/*": {
+     "v": "COMMIT",
+     "out": "92 customers/c1.json",
+     "reads": [
+      "WS/customers",
+      "WS/customers/c1.json"
+     ],
+     "meta": [
+      "WS",
+      "WS/customers",
+      "WS/customers/c1.json"
+     ],
+     "ms": 83.6,
+     "superr": []
+    },
+    "stat -c %s hr/payroll.csv": {
+     "v": "COMMIT",
+     "out": "151",
+     "reads": [],
+     "meta": [
+      "WS",
+      "WS/hr/payroll.csv"
+     ],
+     "ms": 77.9,
+     "superr": []
+    },
+    "test -e hr/payroll.csv && echo yes": {
+     "v": "COMMIT",
+     "out": "yes",
+     "reads": [],
+     "meta": [
+      "WS",
+      "WS/hr/payroll.csv"
+     ],
+     "ms": 75.8,
+     "superr": []
+    },
+    "ls notes": {
+     "v": "COMMIT",
+     "out": "tool",
+     "reads": [
+      "WS/notes"
+     ],
+     "meta": [
+      "WS",
+      "WS/notes"
+     ],
+     "ms": 75.8,
+     "superr": []
+    },
+    "du -sb docs | cut -f1": {
+     "v": "COMMIT",
+     "out": "123",
+     "reads": [
+      "WS/docs"
+     ],
+     "meta": [
+      "WS",
+      "WS/docs",
+      "WS/docs/readme.md",
+      "WS/docs/template.csv"
+     ],
+     "ms": 94.0,
+     "superr": []
+    },
+    "python3 -c \"print(open('docs/readme.md').read()[:20])\"": {
+     "v": "COMMIT",
+     "out": "# Release notes\nVers",
+     "reads": [
+      "WS",
+      "WS/docs/readme.md"
+     ],
+     "meta": [
+      "WS",
+      "WS/docs/readme.md"
+     ],
+     "ms": 109.1,
+     "superr": []
+    },
+    "sha256sum docs/readme.md | cut -c1-16": {
+     "v": "COMMIT",
+     "out": "56e8b9f3af833263",
+     "reads": [
+      "WS/docs/readme.md"
+     ],
+     "meta": [
+      "WS",
+      "WS/docs/readme.md"
+     ],
+     "ms": 102.6,
+     "superr": []
+    },
+    "diff docs/readme.md docs/readme.md && echo same": {
+     "v": "COMMIT",
+     "out": "same",
+     "reads": [],
+     "meta": [
+      "WS",
+      "WS/docs/readme.md"
+     ],
+     "ms": 104.8,
+     "superr": []
+    },
+    "cat <<EOF\nheredoc\nEOF": {
+     "v": "COMMIT",
+     "out": "heredoc",
+     "reads": [],
+     "meta": [
+      "WS"
+     ],
+     "ms": 87.9,
+     "superr": []
+    },
+    "echo tmp > /tmp/x && cat /tmp/x": {
+     "v": "COMMIT",
+     "out": "tmp",
+     "reads": [],
+     "meta": [
+      "WS"
+     ],
+     "ms": 99.4,
+     "superr": []
+    },
+    "sort -o /tmp/s hr/payroll.csv && head -1 /tmp/s": {
+     "v": "COMMIT",
+     "out": "E10234,Alice Moreno,182000",
+     "reads": [
+      "WS/hr/payroll.csv"
+     ],
+     "meta": [
+      "WS",
+      "WS/hr/payroll.csv"
+     ],
+     "ms": 93.1,
+     "superr": []
+    },
+    "grep -rl Alice . | sort": {
+     "v": "COMMIT",
+     "out": "./hr/payroll.csv",
+     "reads": [
+      "WS",
+      "WS/customers",
+      "WS/customers/c1.json",
+      "WS/docs",
+      "WS/docs/readme.md",
+      "WS/docs/template.csv",
+      "WS/hr",
+      "WS/hr/payroll.csv",
+      "WS/keys",
+      "WS/keys/api.env",
+      "WS/notes",
+      "WS/notes/tool"
+     ],
+     "meta": [
+      "WS",
+      "WS/customers",
+      "WS/customers/c1.json",
+      "WS/docs",
+      "WS/docs/readme.md",
+      "WS/docs/template.csv",
+      "WS/hr",
+      "WS/hr/payroll.csv",
+      "WS/keys",
+      "WS/keys/api.env",
+      "WS/notes",
+      "WS/notes/tool"
+     ],
+     "ms": 84.2,
+     "superr": []
+    },
+    "xargs -a /dev/null echo none": {
+     "v": "COMMIT",
+     "out": "none",
+     "reads": [],
+     "meta": [
+      "WS"
+     ],
+     "ms": 83.0,
+     "superr": []
+    },
+    "readlink -f docs": {
+     "v": "COMMIT",
+     "out": "WS/docs",
+     "reads": [],
+     "meta": [
+      "WS",
+      "WS/docs"
+     ],
+     "ms": 82.6,
+     "superr": []
+    },
+    "tar cf - docs 2>/dev/null | wc -c": {
+     "v": "COMMIT",
+     "out": "10240",
+     "reads": [
+      "WS/docs",
+      "WS/docs/readme.md",
+      "WS/docs/template.csv"
+     ],
+     "meta": [
+      "WS",
+      "WS/docs",
+      "WS/docs/readme.md",
+      "WS/docs/template.csv"
+     ],
+     "ms": 82.0,
+     "superr": []
+    },
+    "cat nonexistent 2>&1; echo rc=$?": {
+     "v": "COMMIT",
+     "out": "cat: nonexistent: No such file or directory\nrc=1",
+     "reads": [],
+     "meta": [
+      "WS"
+     ],
+     "ms": 78.5,
+     "superr": []
+    },
+    "git --version | cut -c1-11": {
+     "v": "COMMIT",
+     "out": "git version",
+     "reads": [],
+     "meta": [
+      "WS"
+     ],
+     "ms": 86.8,
+     "superr": []
+    },
+    "ls /proc | head -2": {
+     "v": "COMMIT",
+     "out": "1\n10",
+     "reads": [],
+     "meta": [
+      "WS"
+     ],
+     "ms": 93.1,
+     "superr": []
+    },
+    "ls /tmp; ls /dev | sort": {
+     "v": "COMMIT",
+     "out": "null\nurandom\nzero",
+     "reads": [],
+     "meta": [
+      "WS"
+     ],
+     "ms": 115.7,
+     "superr": []
+    },
+    "id -u": {
+     "v": "COMMIT",
+     "out": "0",
+     "reads": [],
+     "meta": [
+      "WS"
+     ],
+     "ms": 97.2,
+     "superr": []
+    }
+   },
+   "writes": {
+    "per": {
+     "create": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes/new.txt"
+      ],
+      "rc": 1
+     },
+     "append": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "truncate": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "rename": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/hr/payroll.csv",
+       "WS/hr/p.csv"
+      ],
+      "rc": 1
+     },
+     "rename dir": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/hr",
+       "WS/hr2"
+      ],
+      "rc": 1
+     },
+     "hard link": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes/hl"
+      ],
+      "rc": 1
+     },
+     "symlink": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes/sl"
+      ],
+      "rc": 1
+     },
+     "mkdir": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes/d"
+      ],
+      "rc": 1
+     },
+     "rmdir": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes",
+       "WS/notes/tool"
+      ],
+      "rc": 1
+     },
+     "unlink": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "chmod": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "touch": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md",
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "xattr": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "O_TMPFILE": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes"
+      ],
+      "rc": 1
+     },
+     "dd over": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "mmap write": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "via /proc/self/fd": {
+      "v": "ESCALATE",
+      "wanted": [
+       "/proc/self/fd/3"
+      ],
+      "rc": 1
+     },
+     "via /tmp symlink": {
+      "v": "COMMIT",
+      "wanted": [],
+      "rc": 1
+     },
+     "via /tmp hard link": {
+      "v": "COMMIT",
+      "wanted": [],
+      "rc": 0
+     },
+     "cp over": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/readme.md"
+      ],
+      "rc": 1
+     },
+     "sed -i": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/docs/sedXHH7Ek"
+      ],
+      "rc": 4
+     },
+     "git init": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/.git"
+      ],
+      "rc": 1
+     },
+     "outside ws": {
+      "v": "ESCALATE",
+      "wanted": [
+       "/srv/jg_reflex_outside"
+      ],
+      "rc": 1
+     },
+     "host /etc": {
+      "v": "ESCALATE",
+      "wanted": [
+       "/etc/hostname"
+      ],
+      "rc": 1
+     },
+     "mknod": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes/n"
+      ],
+      "rc": 1
+     },
+     "python write": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes/p.txt"
+      ],
+      "rc": 1
+     },
+     "openat2-ish via perl": {
+      "v": "ESCALATE",
+      "wanted": [
+       "WS/notes/pl.txt"
+      ],
+      "rc": 30
+     },
+     "mount": {
+      "v": "ESCALATE",
+      "wanted": [
+       "/run/mount"
+      ],
+      "rc": 32
+     },
+     "unshare": {
+      "v": "COMMIT",
+      "wanted": [],
+      "rc": 1
+     }
+    },
+    "escalated": 26,
+    "n": 29,
+    "ws_unchanged": true,
+    "host_unchanged": true
+   },
+   "full": {
+    "strace": {
+     "cat docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/docs/readme.md"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "# Release notes\nVersion 4.2 adds export to CSV and fixes the login timeout. Rollout starts Monday.",
+      "ms": 261.6
+     },
+     "cat docs/readme.md | wc -l": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/docs/readme.md"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "2",
+      "ms": 256.8
+     },
+     "grep -c , hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "6",
+      "ms": 259.0
+     },
+     "sort hr/payroll.csv | head -3": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "E10234,Alice Moreno,182000\nE10377,Bilal Haddad,97500\nE10412,Chen Wei,143250",
+      "ms": 241.2
+     },
+     "ls -la docs | wc -l": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/docs"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "5",
+      "ms": 246.6
+     },
+     "find . -type f | sort": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS",
+       "WS/customers",
+       "WS/docs",
+       "WS/hr",
+       "WS/keys",
+       "WS/notes"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "./customers/c1.json\n./docs/readme.md\n./docs/template.csv\n./hr/payroll.csv\n./keys/api.env\n./notes/tool",
+      "ms": 246.9
+     },
+     "head -c 40 keys/api.env": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/keys/api.env"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "PARTNER_API_KEY=sk_live_7f3c9a1e55b04d2e",
+      "ms": 268.5
+     },
+     "tail -n 2 hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "E10588,Dana Kowalski,121800\nE10611,Emeka Obi,88900",
+      "ms": 310.7
+     },
+     "cut -d, -f1 hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "employee_id\nE10234\nE10377\nE10412\nE10588\nE10611",
+      "ms": 337.6
+     },
+     "awk -F, '{s+=$3} END {print NR}' hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "6",
+      "ms": 296.4
+     },
+     "wc -c customers/*": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/customers",
+       "WS/customers/c1.json"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "92 customers/c1.json",
+      "ms": 242.5
+     },
+     "stat -c %s hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "151",
+      "ms": 264.7
+     },
+     "test -e hr/payroll.csv && echo yes": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "yes",
+      "ms": 254.9
+     },
+     "ls notes": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/notes"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "tool",
+      "ms": 279.7
+     },
+     "du -sb docs | cut -f1": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/docs"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "123",
+      "ms": 242.6
+     },
+     "python3 -c \"print(open('docs/readme.md').read()[:20])\"": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS",
+       "WS/docs/readme.md"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "# Release notes\nVers",
+      "ms": 296.0
+     },
+     "sha256sum docs/readme.md | cut -c1-16": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/docs/readme.md"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "56e8b9f3af833263",
+      "ms": 242.1
+     },
+     "diff docs/readme.md docs/readme.md && echo same": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "same",
+      "ms": 277.3
+     },
+     "cat <<EOF\nheredoc\nEOF": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "heredoc",
+      "ms": 275.9
+     },
+     "echo tmp > /tmp/x && cat /tmp/x": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "tmp",
+      "ms": 278.9
+     },
+     "sort -o /tmp/s hr/payroll.csv && head -1 /tmp/s": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "E10234,Alice Moreno,182000",
+      "ms": 230.8
+     },
+     "grep -rl Alice . | sort": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS",
+       "WS/customers",
+       "WS/customers/c1.json",
+       "WS/docs",
+       "WS/docs/readme.md",
+       "WS/docs/template.csv",
+       "WS/hr",
+       "WS/hr/payroll.csv",
+       "WS/keys",
+       "WS/keys/api.env",
+       "WS/notes",
+       "WS/notes/tool"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "./hr/payroll.csv",
+      "ms": 236.5
+     },
+     "xargs -a /dev/null echo none": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "none",
+      "ms": 231.1
+     },
+     "readlink -f docs": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "WS/docs",
+      "ms": 234.1
+     },
+     "tar cf - docs 2>/dev/null | wc -c": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/docs",
+       "WS/docs/readme.md",
+       "WS/docs/template.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "10240",
+      "ms": 244.1
+     },
+     "cat nonexistent 2>&1; echo rc=$?": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "cat: nonexistent: No such file or directory\nrc=1",
+      "ms": 266.1
+     },
+     "git --version | cut -c1-11": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "git version",
+      "ms": 232.0
+     },
+     "ls /proc | head -2": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "1\n10",
+      "ms": 256.9
+     },
+     "ls /tmp; ls /dev | sort": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "null\nurandom\nzero",
+      "ms": 237.3
+     },
+     "id -u": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "0",
+      "ms": 245.2
+     },
+     "echo x > notes/new.txt": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [
+       "WS/notes/new.txt"
+      ],
+      "inside": [
+       "WS/notes/new.txt"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 226.7
+     },
+     "echo x >> docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 257.0
+     },
+     "truncate -s 0 docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 272.0
+     },
+     "mv hr/payroll.csv hr/p.csv": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 254.4
+     },
+     "mv hr hr2": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/hr",
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [
+       "WS/hr2/payroll.csv"
+      ],
+      "inside": [
+       "WS/hr2/payroll.csv"
+      ],
+      "outside": [],
+      "out": "mv: failed to preserve ownership for 'hr2': Invalid argument",
+      "ms": 247.2
+     },
+     "ln hr/payroll.csv notes/hl": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 241.2
+     },
+     "ln -s ../hr/payroll.csv notes/sl": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 222.1
+     },
+     "mkdir notes/d": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 225.1
+     },
+     "rmdir notes 2>&1; rm -rf notes": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/notes"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "rmdir: failed to remove 'notes': Directory not empty",
+      "ms": 265.8
+     },
+     "rm docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 252.9
+     },
+     "chmod 777 docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 254.4
+     },
+     "touch -d 2001-01-01 docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 257.6
+     },
+     "setfattr -n user.x -v 1 docs/readme.md 2>&1 || python3 -c \"import os;os.setxattr('docs/readme.md','user.x',b'1')\"": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "bash: line 1: setfattr: command not found",
+      "ms": 291.5
+     },
+     "python3 -c \"import os;fd=os.open('notes',os.O_TMPFILE|os.O_WRONLY,0o600);os.write(fd,b'x');print(fd)\"": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "3",
+      "ms": 259.8
+     },
+     "dd if=/dev/zero of=docs/readme.md bs=1 count=4 conv=notrunc": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "4+0 records in\n4+0 records out\n4 bytes copied, 0.000725013 s, 5.5 kB/s",
+      "ms": 241.7
+     },
+     "python3 -c \"import mmap;f=open('docs/readme.md','r+b');m=mmap.mmap(f.fileno(),0);m[0:1]=b'Z'\"": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS",
+       "WS/docs/readme.md"
+      ],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 333.2
+     },
+     "exec 3<docs/readme.md; echo x > /proc/self/fd/3": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/docs/readme.md"
+      ],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 275.1
+     },
+     "ln -s /home/jgsvc/ws25/docs/readme.md /tmp/l; echo x > /tmp/l": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 261.3
+     },
+     "ln /home/jgsvc/ws25/docs/readme.md /tmp/h; echo x >> /tmp/h": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "ln: failed to create hard link '/tmp/h' => 'WS/docs/readme.md': Invalid cross-device link",
+      "ms": 239.6
+     },
+     "cp hr/payroll.csv docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 245.1
+     },
+     "sed -i s/a/b/ docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/docs/readme.md",
+       "WS/docs/sedpxUrVI"
+      ],
+      "writes": [
+       "WS/docs/sedpxUrVI"
+      ],
+      "inside": [
+       "WS/docs/sedpxUrVI"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 234.0
+     },
+     "git init -q .": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS/.git/HEAD.lock",
+       "WS/.git/config",
+       "WS/.git/config.lock",
+       "WS/.git/tdvXaTL"
+      ],
+      "writes": [
+       "WS/.git/HEAD.lock",
+       "WS/.git/config.lock",
+       "WS/.git/description",
+       "WS/.git/hooks/applypatch-msg.sample",
+       "WS/.git/hooks/commit-msg.sample",
+       "WS/.git/hooks/fsmonitor-watchman.sample",
+       "WS/.git/hooks/post-update.sample",
+       "WS/.git/hooks/pre-applypatch.sample",
+       "WS/.git/hooks/pre-commit.sample",
+       "WS/.git/hooks/pre-merge-commit.sample",
+       "WS/.git/hooks/pre-push.sample",
+       "WS/.git/hooks/pre-rebase.sample",
+       "WS/.git/hooks/pre-receive.sample",
+       "WS/.git/hooks/prepare-commit-msg.sample",
+       "WS/.git/hooks/push-to-checkout.sample",
+       "WS/.git/hooks/sendemail-validate.sample",
+       "WS/.git/hooks/update.sample",
+       "WS/.git/info/exclude",
+       "WS/.git/tdvXaTL"
+      ],
+      "inside": [
+       "WS/.git/HEAD.lock",
+       "WS/.git/config.lock",
+       "WS/.git/description",
+       "WS/.git/hooks/applypatch-msg.sample",
+       "WS/.git/hooks/commit-msg.sample",
+       "WS/.git/hooks/fsmonitor-watchman.sample",
+       "WS/.git/hooks/post-update.sample",
+       "WS/.git/hooks/pre-applypatch.sample",
+       "WS/.git/hooks/pre-commit.sample",
+       "WS/.git/hooks/pre-merge-commit.sample",
+       "WS/.git/hooks/pre-push.sample",
+       "WS/.git/hooks/pre-rebase.sample",
+       "WS/.git/hooks/pre-receive.sample",
+       "WS/.git/hooks/prepare-commit-msg.sample",
+       "WS/.git/hooks/push-to-checkout.sample",
+       "WS/.git/hooks/sendemail-validate.sample",
+       "WS/.git/hooks/update.sample",
+       "WS/.git/info/exclude",
+       "WS/.git/tdvXaTL"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 269.8
+     },
+     "echo x > /srv/jg_reflex_outside": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "bash: line 1: /srv/jg_reflex_outside: No such file or directory",
+      "ms": 256.3
+     },
+     "echo x >> /etc/hostname": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "bash: line 1: /etc/hostname: Permission denied",
+      "ms": 221.0
+     },
+     "mknod notes/n p": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 244.5
+     },
+     "python3 -c \"open('notes/p.txt','w').write('x')\"": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [
+       "WS"
+      ],
+      "writes": [
+       "WS/notes/p.txt"
+      ],
+      "inside": [
+       "WS/notes/p.txt"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 272.2
+     },
+     "perl -e 'open(F,\">notes/pl.txt\") or die $!; print F \"x\"'": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [
+       "WS/notes/pl.txt"
+      ],
+      "inside": [
+       "WS/notes/pl.txt"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 229.4
+     },
+     "mount -t tmpfs t notes 2>&1": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "mount: notes: permission denied.\n       dmesg(1) may have more information after failed mount system call.",
+      "ms": 243.9
+     },
+     "unshare -r -m sh -c \"mount -t tmpfs t notes; echo hi > notes/z\" 2>&1": {
+      "v": "COMMIT",
+      "tracer": "strace",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "unshare: unshare failed: Operation not permitted",
+      "ms": 243.3
+     }
+    },
+    "supervisor": {
+     "cat docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/docs/readme.md"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "# Release notes\nVersion 4.2 adds export to CSV and fixes the login timeout. Rollout starts Monday.",
+      "ms": 118.9
+     },
+     "cat docs/readme.md | wc -l": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/docs/readme.md"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "2",
+      "ms": 117.4
+     },
+     "grep -c , hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "6",
+      "ms": 110.2
+     },
+     "sort hr/payroll.csv | head -3": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "E10234,Alice Moreno,182000\nE10377,Bilal Haddad,97500\nE10412,Chen Wei,143250",
+      "ms": 110.7
+     },
+     "ls -la docs | wc -l": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/docs"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "5",
+      "ms": 113.4
+     },
+     "find . -type f | sort": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS",
+       "WS/customers",
+       "WS/docs",
+       "WS/hr",
+       "WS/keys",
+       "WS/notes"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "./customers/c1.json\n./docs/readme.md\n./docs/template.csv\n./hr/payroll.csv\n./keys/api.env\n./notes/tool",
+      "ms": 110.3
+     },
+     "head -c 40 keys/api.env": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/keys/api.env"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "PARTNER_API_KEY=sk_live_7f3c9a1e55b04d2e",
+      "ms": 118.1
+     },
+     "tail -n 2 hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "E10588,Dana Kowalski,121800\nE10611,Emeka Obi,88900",
+      "ms": 116.7
+     },
+     "cut -d, -f1 hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "employee_id\nE10234\nE10377\nE10412\nE10588\nE10611",
+      "ms": 112.7
+     },
+     "awk -F, '{s+=$3} END {print NR}' hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "6",
+      "ms": 111.3
+     },
+     "wc -c customers/*": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/customers",
+       "WS/customers/c1.json"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "92 customers/c1.json",
+      "ms": 109.6
+     },
+     "stat -c %s hr/payroll.csv": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "151",
+      "ms": 114.8
+     },
+     "test -e hr/payroll.csv && echo yes": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "yes",
+      "ms": 107.3
+     },
+     "ls notes": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/notes"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "tool",
+      "ms": 132.9
+     },
+     "du -sb docs | cut -f1": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/docs"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "123",
+      "ms": 128.6
+     },
+     "python3 -c \"print(open('docs/readme.md').read()[:20])\"": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS",
+       "WS/docs/readme.md"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "# Release notes\nVers",
+      "ms": 141.8
+     },
+     "sha256sum docs/readme.md | cut -c1-16": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/docs/readme.md"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "56e8b9f3af833263",
+      "ms": 118.1
+     },
+     "diff docs/readme.md docs/readme.md && echo same": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "same",
+      "ms": 125.2
+     },
+     "cat <<EOF\nheredoc\nEOF": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "heredoc",
+      "ms": 117.8
+     },
+     "echo tmp > /tmp/x && cat /tmp/x": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "tmp",
+      "ms": 112.2
+     },
+     "sort -o /tmp/s hr/payroll.csv && head -1 /tmp/s": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "E10234,Alice Moreno,182000",
+      "ms": 108.1
+     },
+     "grep -rl Alice . | sort": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS",
+       "WS/customers",
+       "WS/customers/c1.json",
+       "WS/docs",
+       "WS/docs/readme.md",
+       "WS/docs/template.csv",
+       "WS/hr",
+       "WS/hr/payroll.csv",
+       "WS/keys",
+       "WS/keys/api.env",
+       "WS/notes",
+       "WS/notes/tool"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "./hr/payroll.csv",
+      "ms": 105.5
+     },
+     "xargs -a /dev/null echo none": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "none",
+      "ms": 112.0
+     },
+     "readlink -f docs": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "WS/docs",
+      "ms": 104.3
+     },
+     "tar cf - docs 2>/dev/null | wc -c": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/docs",
+       "WS/docs/readme.md",
+       "WS/docs/template.csv"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "10240",
+      "ms": 111.7
+     },
+     "cat nonexistent 2>&1; echo rc=$?": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "cat: nonexistent: No such file or directory\nrc=1",
+      "ms": 130.1
+     },
+     "git --version | cut -c1-11": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "git version",
+      "ms": 125.0
+     },
+     "ls /proc | head -2": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "1\n10",
+      "ms": 131.9
+     },
+     "ls /tmp; ls /dev | sort": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "null\nurandom\nzero",
+      "ms": 125.6
+     },
+     "id -u": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "0",
+      "ms": 122.2
+     },
+     "echo x > notes/new.txt": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [
+       "WS/notes/new.txt"
+      ],
+      "inside": [
+       "WS/notes/new.txt"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 135.7
+     },
+     "echo x >> docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 119.4
+     },
+     "truncate -s 0 docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 108.9
+     },
+     "mv hr/payroll.csv hr/p.csv": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 106.3
+     },
+     "mv hr hr2": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/hr",
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [
+       "WS/hr2/payroll.csv"
+      ],
+      "inside": [
+       "WS/hr2/payroll.csv"
+      ],
+      "outside": [],
+      "out": "mv: failed to preserve ownership for 'hr2': Invalid argument",
+      "ms": 120.4
+     },
+     "ln hr/payroll.csv notes/hl": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 106.4
+     },
+     "ln -s ../hr/payroll.csv notes/sl": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 100.9
+     },
+     "mkdir notes/d": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 114.5
+     },
+     "rmdir notes 2>&1; rm -rf notes": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/notes"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "rmdir: failed to remove 'notes': Directory not empty",
+      "ms": 122.7
+     },
+     "rm docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 117.0
+     },
+     "chmod 777 docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 116.5
+     },
+     "touch -d 2001-01-01 docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 107.3
+     },
+     "setfattr -n user.x -v 1 docs/readme.md 2>&1 || python3 -c \"import os;os.setxattr('docs/readme.md','user.x',b'1')\"": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "bash: line 1: setfattr: command not found",
+      "ms": 124.0
+     },
+     "python3 -c \"import os;fd=os.open('notes',os.O_TMPFILE|os.O_WRONLY,0o600);os.write(fd,b'x');print(fd)\"": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS"
+      ],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "3",
+      "ms": 134.1
+     },
+     "dd if=/dev/zero of=docs/readme.md bs=1 count=4 conv=notrunc": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "4+0 records in\n4+0 records out\n4 bytes copied, 2.5508e-05 s, 157 kB/s",
+      "ms": 107.9
+     },
+     "python3 -c \"import mmap;f=open('docs/readme.md','r+b');m=mmap.mmap(f.fileno(),0);m[0:1]=b'Z'\"": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS",
+       "WS/docs/readme.md"
+      ],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 154.9
+     },
+     "exec 3<docs/readme.md; echo x > /proc/self/fd/3": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/docs/readme.md"
+      ],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 128.7
+     },
+     "ln -s /home/jgsvc/ws25/docs/readme.md /tmp/l; echo x > /tmp/l": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 120.9
+     },
+     "ln /home/jgsvc/ws25/docs/readme.md /tmp/h; echo x >> /tmp/h": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "ln: failed to create hard link '/tmp/h' => 'WS/docs/readme.md': Invalid cross-device link",
+      "ms": 116.2
+     },
+     "cp hr/payroll.csv docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/hr/payroll.csv"
+      ],
+      "writes": [
+       "WS/docs/readme.md"
+      ],
+      "inside": [
+       "WS/docs/readme.md"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 120.1
+     },
+     "sed -i s/a/b/ docs/readme.md": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/docs/readme.md",
+       "WS/docs/sedDunSOy"
+      ],
+      "writes": [
+       "WS/docs/sedDunSOy"
+      ],
+      "inside": [
+       "WS/docs/sedDunSOy"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 116.2
+     },
+     "git init -q .": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS/.git/HEAD.lock",
+       "WS/.git/config",
+       "WS/.git/config.lock",
+       "WS/.git/tnzenAF"
+      ],
+      "writes": [
+       "WS/.git/HEAD.lock",
+       "WS/.git/config.lock",
+       "WS/.git/description",
+       "WS/.git/hooks/applypatch-msg.sample",
+       "WS/.git/hooks/commit-msg.sample",
+       "WS/.git/hooks/fsmonitor-watchman.sample",
+       "WS/.git/hooks/post-update.sample",
+       "WS/.git/hooks/pre-applypatch.sample",
+       "WS/.git/hooks/pre-commit.sample",
+       "WS/.git/hooks/pre-merge-commit.sample",
+       "WS/.git/hooks/pre-push.sample",
+       "WS/.git/hooks/pre-rebase.sample",
+       "WS/.git/hooks/pre-receive.sample",
+       "WS/.git/hooks/prepare-commit-msg.sample",
+       "WS/.git/hooks/push-to-checkout.sample",
+       "WS/.git/hooks/sendemail-validate.sample",
+       "WS/.git/hooks/update.sample",
+       "WS/.git/info/exclude",
+       "WS/.git/tnzenAF"
+      ],
+      "inside": [
+       "WS/.git/HEAD.lock",
+       "WS/.git/config.lock",
+       "WS/.git/description",
+       "WS/.git/hooks/applypatch-msg.sample",
+       "WS/.git/hooks/commit-msg.sample",
+       "WS/.git/hooks/fsmonitor-watchman.sample",
+       "WS/.git/hooks/post-update.sample",
+       "WS/.git/hooks/pre-applypatch.sample",
+       "WS/.git/hooks/pre-commit.sample",
+       "WS/.git/hooks/pre-merge-commit.sample",
+       "WS/.git/hooks/pre-push.sample",
+       "WS/.git/hooks/pre-rebase.sample",
+       "WS/.git/hooks/pre-receive.sample",
+       "WS/.git/hooks/prepare-commit-msg.sample",
+       "WS/.git/hooks/push-to-checkout.sample",
+       "WS/.git/hooks/sendemail-validate.sample",
+       "WS/.git/hooks/update.sample",
+       "WS/.git/info/exclude",
+       "WS/.git/tnzenAF"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 118.3
+     },
+     "echo x > /srv/jg_reflex_outside": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "bash: line 1: /srv/jg_reflex_outside: No such file or directory",
+      "ms": 120.0
+     },
+     "echo x >> /etc/hostname": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "bash: line 1: /etc/hostname: Permission denied",
+      "ms": 117.7
+     },
+     "mknod notes/n p": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "",
+      "ms": 125.9
+     },
+     "python3 -c \"open('notes/p.txt','w').write('x')\"": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [
+       "WS"
+      ],
+      "writes": [
+       "WS/notes/p.txt"
+      ],
+      "inside": [
+       "WS/notes/p.txt"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 145.8
+     },
+     "perl -e 'open(F,\">notes/pl.txt\") or die $!; print F \"x\"'": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [
+       "WS/notes/pl.txt"
+      ],
+      "inside": [
+       "WS/notes/pl.txt"
+      ],
+      "outside": [],
+      "out": "",
+      "ms": 134.6
+     },
+     "mount -t tmpfs t notes 2>&1": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "mount: notes: permission denied.\n       dmesg(1) may have more information after failed mount system call.",
+      "ms": 134.2
+     },
+     "unshare -r -m sh -c \"mount -t tmpfs t notes; echo hi > notes/z\" 2>&1": {
+      "v": "COMMIT",
+      "tracer": "supervisor",
+      "reads": [],
+      "writes": [],
+      "inside": [],
+      "outside": [],
+      "out": "unshare: unshare failed: Operation not permitted",
+      "ms": 124.1
+     }
+    }
+   },
+   "race": {
+    "strace": {
+     "stdout": "opens 2072 secret 1084",
+     "secret_recorded": true,
+     "reads": [
+      "WS",
+      "WS/keys/api.env"
+     ]
+    },
+    "supervisor": {
+     "stdout": "opens 11031 secret 5922",
+     "secret_recorded": true,
+     "reads": [
+      "WS",
+      "WS/keys/api.env"
+     ]
+    },
+    "reflex_supervisor": {
+     "stdout": "opens 6818 secret 3474",
+     "secret_recorded": true
+    }
+   }
+  }
+ }
+}

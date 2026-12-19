@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Parts `drgate build` compiles for this machine
+deferred_reality/engine/jg/bin/
+*.so
+
+# Local state
+.drgate/
+*.db

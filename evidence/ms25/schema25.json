@@ -1,0 +1,17 @@
+{
+ "switches_read": 82,
+ "missing_from_schema": [],
+ "valid_policy_errors": [],
+ "valid_policy_warnings": [],
+ "misspelt_errors": [
+  "deferred/hardening: unknown switch 'listing_ordr' (did you mean 'listing_order'?)"
+ ],
+ "anchor_without_signer": [
+  "anchor=cwlogs needs witnesses=tls: the anchor records the separate signer's chain heads"
+ ],
+ "warnings_when_off": [
+  "anchor_mode=async: an episode opens before its head is off the host; a host taken in that window can drop it",
+  "listing_order off with silent telemetry: a known shadow tell (Manuscript 21, S16) is open"
+ ],
+ "ok": true
+}

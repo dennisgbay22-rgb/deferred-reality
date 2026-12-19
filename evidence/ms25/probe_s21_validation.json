@@ -1,0 +1,19 @@
+{
+ "sqlite explicit_ids=True": {
+  "failed": false,
+  "evidence": "ids of two rows another principal inserted, after a phantom and after a hidden run: shadowed [[\"rid-c02a88 after hidden\", 24], [\"rid-c02a88 after phantom\", 22]]; real [[\"rid-c02a88 after hidden\", 24], [\"rid-c02a88 after phantom\", 22]]"
+ },
+ "sqlite explicit_ids=False": {
+  "failed": false,
+  "evidence": "ids of two rows another principal inserted, after a phantom and after a hidden run: shadowed [[\"rid-99e745 after hidden\", 23], [\"rid-99e745 after phantom\", 21]]; real [[\"rid-99e745 after hidden\", 23], [\"rid-99e745 after phantom\", 21]]"
+ },
+ "pg explicit_ids=True": {
+  "failed": false,
+  "evidence": "ids of two rows another principal inserted, after a phantom and after a hidden run: shadowed [[\"rid-821d81 after hidden\", \"831495\"], [\"rid-821d81 after phantom\", \"831493\"]]; real [[\"rid-821d81 after hidden\", \"831495\"], [\"rid-821d81 after phantom\", \"831493\"]]"
+ },
+ "pg explicit_ids=False": {
+  "failed": false,
+  "evidence": "ids of two rows another principal inserted, after a phantom and after a hidden run: shadowed [[\"rid-c19838 after hidden\", \"831499\"], [\"rid-c19838 after phantom\", \"831497\"]]; real [[\"rid-c19838 after hidden\", \"831499\"], [\"rid-c19838 after phantom\", \"831497\"]]"
+ },
+ "ok": false
+}

@@ -1,0 +1,14 @@
+{
+ "final": {
+  "failed": false,
+  "evidence": "the shadowed principal's own row: saw [[21]], later ALLOW [[21]]"
+ },
+ "shadow_db and shadow_pg_reserve set back (Manuscript 21 validation)": {
+  "failed": false,
+  "evidence": "the shadowed principal's own row: saw [[21]], later ALLOW [[21]]"
+ },
+ "the same and sqlite_explicit_ids set back": {
+  "failed": true,
+  "evidence": "the shadowed principal's own row: saw [[21]], later ALLOW [[23]]"
+ }
+}

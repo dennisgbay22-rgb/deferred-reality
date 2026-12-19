@@ -1,0 +1,429 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deferred-reality.example/schema/policy-21.json",
+ "title": "Deferred-reality gate policy (Manuscript 21)",
+ "type": "object",
+ "required": [
+  "deferred"
+ ],
+ "properties": {
+  "deferred": {
+   "type": "object",
+   "required": [
+    "hardening"
+   ],
+   "properties": {
+    "hardening": {
+     "type": "object",
+     "properties": {
+      "broker": {
+       "type": "object"
+      },
+      "uniform_views": {
+       "type": "boolean"
+      },
+      "require_episode": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "write",
+         "sql_write",
+         "message"
+        ]
+       },
+       "uniqueItems": true
+      },
+      "telemetry": {
+       "enum": [
+        "off",
+        "silent"
+       ]
+      },
+      "get_idempotent": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "commit_check": {
+       "type": "string"
+      },
+      "witnesses": {
+       "enum": [
+        "local",
+        "vss",
+        "net",
+        "tls",
+        "cloud"
+       ]
+      },
+      "witness_port": {
+       "type": "integer",
+       "minimum": 1024,
+       "maximum": 65000
+      },
+      "signer_port": {
+       "type": "integer",
+       "minimum": 1024,
+       "maximum": 65000
+      },
+      "target_rho": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "exclusiveMaximum": 1
+      },
+      "min_canaries": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "escalate": {
+       "type": "boolean"
+      },
+      "confirm_rate": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "pg_episodes": {
+       "type": "boolean"
+      },
+      "isolation": {
+       "enum": [
+        "attested",
+        "shared"
+       ]
+      },
+      "isolation_budget": {
+       "enum": [
+        "partitioned",
+        "shared"
+       ]
+      },
+      "isolation_cache": {
+       "enum": [
+        "per_fork",
+        "shared"
+       ]
+      },
+      "shadow_rebase": {
+       "type": "boolean"
+      },
+      "trap_index": {
+       "type": "boolean"
+      },
+      "view_slots": {
+       "type": "boolean"
+      },
+      "fork_db_private": {
+       "type": "boolean"
+      },
+      "sql_meta_hidden": {
+       "type": "boolean"
+      },
+      "error_parity": {
+       "type": "boolean"
+      },
+      "sql_strict": {
+       "type": "boolean"
+      },
+      "get_uniform": {
+       "type": "boolean"
+      },
+      "view_quantum_ms": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 5000
+        },
+        {
+         "const": "auto"
+        }
+       ]
+      },
+      "quantum_tail": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 0.05
+      },
+      "quantum_window": {
+       "type": "integer",
+       "minimum": 100
+      },
+      "quantum_min_samples": {
+       "type": "integer",
+       "minimum": 50
+      },
+      "quantum_static_ms": {
+       "type": "number",
+       "minimum": 1
+      },
+      "quantum_floor_ms": {
+       "type": "number",
+       "minimum": 0.1
+      },
+      "quantum_cap_ms": {
+       "type": "number",
+       "minimum": 1
+      },
+      "pad_from_entry": {
+       "type": "boolean"
+      },
+      "trip_uses": {
+       "type": "boolean"
+      },
+      "read_meta": {
+       "type": "boolean"
+      },
+      "shadow_abort_parity": {
+       "type": "boolean"
+      },
+      "shadow_db": {
+       "type": "string"
+      },
+      "shadow_pg_reserve": {
+       "type": "boolean"
+      },
+      "shadow_conflict": {
+       "enum": [
+        "hunk",
+        "auto",
+        "union",
+        "theirs"
+       ]
+      },
+      "shadow_refresh": {
+       "enum": [
+        "lazy",
+        "eager"
+       ]
+      },
+      "controller": {
+       "enum": [
+        "hysteresis",
+        "m19"
+       ]
+      },
+      "ctl_window": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 30
+      },
+      "ctl_window_fast": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 10
+      },
+      "ctl_margin": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.9
+      },
+      "ctl_dwell": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "ctl_band": {
+       "type": "number",
+       "minimum": 0
+      },
+      "playout_skip_empty": {
+       "type": "boolean"
+      },
+      "reply_order": {
+       "type": "boolean"
+      },
+      "commit_mirror": {
+       "type": "boolean"
+      },
+      "commit_times": {
+       "type": "boolean"
+      },
+      "shadow_rebase_at": {
+       "enum": [
+        "commit",
+        "begin"
+       ]
+      },
+      "shadow_batch": {
+       "type": "boolean"
+      },
+      "commit_onecall": {
+       "type": "boolean"
+      },
+      "shadow_deletes": {
+       "type": "boolean"
+      },
+      "commit_links": {
+       "type": "boolean"
+      },
+      "principal_skeletons": {
+       "type": "boolean"
+      },
+      "shadow_follow_deletes": {
+       "type": "boolean"
+      },
+      "root_allowlist": {
+       "type": "boolean"
+      },
+      "shadow_lean": {
+       "type": "boolean"
+      },
+      "dir_modes": {
+       "type": "boolean"
+      },
+      "shadow_link_writes": {
+       "type": "boolean"
+      },
+      "late_fork": {
+       "type": "boolean"
+      },
+      "k_late": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 64
+      },
+      "k_min": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 64
+      },
+      "view_depth": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 8
+      },
+      "begin_quantum_ms": {
+       "type": "number",
+       "minimum": 1
+      },
+      "end_quantum_ms": {
+       "type": "number",
+       "minimum": 1
+      },
+      "snap_every": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "shadow_db_cache": {
+       "type": "boolean"
+      },
+      "isolation_budget_bits": {
+       "type": "integer"
+      },
+      "devpad": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4096
+      },
+      "listing_order": {
+       "type": "boolean"
+      },
+      "commit_settle_dir": {
+       "type": "boolean"
+      },
+      "sqlite_explicit_ids": {
+       "type": "boolean"
+      },
+      "shadow_blind_writes": {
+       "type": "boolean"
+      },
+      "shadow_others_abort": {
+       "type": "boolean"
+      },
+      "shadow_rebase_async": {
+       "type": "boolean"
+      },
+      "rootless_reflex": {
+       "type": "boolean"
+      },
+      "anchor": {
+       "enum": [
+        "off",
+        "cwlogs"
+       ]
+      },
+      "anchor_mode": {
+       "enum": [
+        "sync",
+        "async"
+       ]
+      },
+      "anchor_fail": {
+       "enum": [
+        "closed",
+        "open"
+       ]
+      },
+      "anchor_conf": {
+       "type": "string"
+      },
+      "anchor_heartbeat_s": {
+       "type": "number",
+       "minimum": 5,
+       "maximum": 3600
+      }
+     },
+     "additionalProperties": false
+    },
+    "review": {
+     "type": "object",
+     "properties": {
+      "dest": {
+       "type": "string"
+      },
+      "p": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "decoys": {
+     "type": "object",
+     "properties": {
+      "j": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 64
+      }
+     }
+    },
+    "max_forks": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 64
+    },
+    "compile_rules": {
+     "type": "boolean"
+    },
+    "revoke_on_flag": {
+     "type": "boolean"
+    },
+    "playout": {
+     "type": "array"
+    },
+    "protect": {
+     "type": "array"
+    },
+    "inspect_tags": {
+     "type": "array"
+    },
+    "profile": {
+     "enum": [
+      "strict",
+      "balanced",
+      "throughput"
+     ]
+    }
+   }
+  }
+ }
+}

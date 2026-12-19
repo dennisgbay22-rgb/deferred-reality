@@ -1,0 +1,6 @@
+{"method": "iam:SimulatePrincipalPolicy on each role, 55 CloudWatch Logs actions on arn:aws:logs:us-east-1:123456789012:log-group:/jg25/audit:* and 14 other actions on *",
+ "actions": 69,
+ "gate_allowed": ["logs:CreateLogStream", "logs:PutLogEvents"],
+ "reader_allowed": ["logs:DescribeLogStreams", "logs:FilterLogEvents", "logs:GetLogEvents"],
+ "other_decisions": ["implicitDeny (role policy)", "explicitDeny (organization SCP)"],
+ "note": "PutSubscriptionFilter answered ResourceNotFoundException to the gate's role for a destination that does not exist: the service checks the destination before authorization; the simulator shows it denied."}

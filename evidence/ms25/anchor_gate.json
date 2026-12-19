@@ -1,0 +1,160 @@
+{
+ "C_episodes": {
+  "off": {
+   "episodes": 25,
+   "outcomes": [
+    "committed"
+   ],
+   "end_ms_median": 378.7,
+   "end_ms_p95": 411.3,
+   "anchor_ms_median": null,
+   "anchor_ms_p95": null,
+   "failed": 0
+  },
+  "sync": {
+   "episodes": 25,
+   "outcomes": [
+    "committed"
+   ],
+   "end_ms_median": 552.6,
+   "end_ms_p95": 596.8,
+   "anchor_ms_median": 168.7,
+   "anchor_ms_p95": 210.1,
+   "failed": 0,
+   "verify": {
+    "events": 27,
+    "heads": 25,
+    "signatures_bad": [],
+    "equivocation": [],
+    "rewritten": [],
+    "unanchored": [],
+    "backdated": [],
+    "chain_ok": true,
+    "ok": true
+   },
+   "ingest_minus_end_start_ms": {
+    "min": 298.2,
+    "median": 325.2,
+    "max": 1026.5
+   },
+   "anchored_heads": 25,
+   "stream": "gate-vm-32586-1797658764"
+  },
+  "async": {
+   "episodes": 25,
+   "outcomes": [
+    "committed"
+   ],
+   "end_ms_median": 412.6,
+   "end_ms_p95": 470.2,
+   "anchor_ms_median": null,
+   "anchor_ms_p95": null,
+   "failed": 0,
+   "verify": {
+    "events": 27,
+    "heads": 25,
+    "signatures_bad": [],
+    "equivocation": [],
+    "rewritten": [],
+    "unanchored": [],
+    "backdated": [],
+    "chain_ok": true,
+    "ok": true
+   },
+   "ingest_minus_end_start_ms": {
+    "min": 333.6,
+    "median": 370.6,
+    "max": 1019.4
+   },
+   "anchored_heads": 25,
+   "stream": "gate-vm-32586-1797658803"
+  },
+  "off_after": {
+   "episodes": 25,
+   "outcomes": [
+    "committed"
+   ],
+   "end_ms_median": 202.8,
+   "end_ms_p95": 213.3,
+   "anchor_ms_median": null,
+   "anchor_ms_p95": null,
+   "failed": 0
+  },
+  "sync_after": {
+   "episodes": 25,
+   "outcomes": [
+    "committed"
+   ],
+   "end_ms_median": 336.1,
+   "end_ms_p95": 411.4,
+   "anchor_ms_median": 141.6,
+   "anchor_ms_p95": 191.5,
+   "failed": 0,
+   "verify": {
+    "events": 27,
+    "heads": 25,
+    "signatures_bad": [],
+    "equivocation": [],
+    "rewritten": [],
+    "unanchored": [],
+    "backdated": [],
+    "chain_ok": true,
+    "ok": true
+   },
+   "ingest_minus_end_start_ms": {
+    "min": 271.2,
+    "median": 303.2,
+    "max": 1399.7
+   },
+   "anchored_heads": 25,
+   "stream": "gate-vm-32586-1797658884"
+  },
+  "fail_closed": {
+   "replies": {
+    "agent-ops": {
+     "outcome": "aborted: the commitment did not open; nothing committed",
+     "public": {
+      "episode": "8275c853b67e",
+      "k": 2,
+      "mode": "committed",
+      "decoys_per_fork": 0,
+      "held_per_fork": [
+       0,
+       0
+      ],
+      "canonical": null,
+      "opening": {
+       "verified": false,
+       "error": "the commitment could not be opened"
+      },
+      "outcome": "aborted: the episode could not be committed; nothing committed (retry)"
+     },
+     "anchor_error": "URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))"
+    },
+    "anchor-shadowed": {
+     "outcome": "aborted: the commitment did not open; nothing committed",
+     "public": {
+      "episode": "e9e64d7fdcb6",
+      "k": 2,
+      "mode": "committed",
+      "decoys_per_fork": 0,
+      "held_per_fork": [
+       0,
+       0
+      ],
+      "canonical": null,
+      "opening": {
+       "verified": false,
+       "error": "the commitment could not be opened"
+      },
+      "outcome": "aborted: the episode could not be committed; nothing committed (retry)"
+     },
+     "anchor_error": "URLError(OSError('Tunnel connection failed: 502 Bad Gateway'))"
+    }
+   },
+   "same_reply_shape": true,
+   "committed": [],
+   "ok": true
+  }
+ }
+}

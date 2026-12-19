@@ -1,0 +1,3 @@
+t_selfheal21.py-sqlite exit=0 seconds=1447
+t_selfheal21.py-pg exit=0 seconds=1446
+PART D DONE

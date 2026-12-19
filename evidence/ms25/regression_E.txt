@@ -1,0 +1,15 @@
+t25_schema.py exit=0 seconds=0
+t25_probe_validate.py exit=0 seconds=117
+t25_probe_s19.py exit=0 seconds=40
+t25_probe_s20.py exit=0 seconds=74
+t25_probe_s21.py exit=0 seconds=36
+t25_listing_dotdot.py exit=0 seconds=16
+t25_listing.py-root-on exit=0 seconds=37
+t25_listing.py-rootless-on exit=0 seconds=27
+t25_listing.py-root-off exit=0 seconds=38
+t25_listing.py-rootless-off exit=0 seconds=26
+t25_ctime_fs.py exit=0 seconds=4
+t25_settle_cost.py exit=0 seconds=1
+t25_async.py exit=0 seconds=929
+t25_anchor.py-gate exit=0 seconds=202
+PART E DONE

@@ -1,0 +1,115 @@
+{
+ "tag": "base",
+ "extra": {},
+ "real": {
+  "rows": [
+   {
+    "rel": "notes/cc-real-0.txt",
+    "outcome": "committed",
+    "birth": 1797614528.2929633,
+    "ctime": 1797614528.2929633,
+    "mtime": 1797614527.8345177,
+    "gap_ms": 0.0
+   },
+   {
+    "rel": "notes/cc-real-1.txt",
+    "outcome": "committed",
+    "birth": 1797614530.1294892,
+    "ctime": 1797614530.1294892,
+    "mtime": 1797614529.8552701,
+    "gap_ms": 0.0
+   },
+   {
+    "rel": "notes/cc-real-2.txt",
+    "outcome": "committed",
+    "birth": 1797614531.936008,
+    "ctime": 1797614531.936008,
+    "mtime": 1797614531.6386495,
+    "gap_ms": 0.0
+   },
+   {
+    "rel": "notes/cc-real-3.txt",
+    "outcome": "committed",
+    "birth": 1797614533.7070785,
+    "ctime": 1797614533.7070785,
+    "mtime": 1797614533.394669,
+    "gap_ms": 0.0
+   },
+   {
+    "rel": "notes/cc-real-4.txt",
+    "outcome": "committed",
+    "birth": 1797614535.4696908,
+    "ctime": 1797614535.4696908,
+    "mtime": 1797614535.2277493,
+    "gap_ms": 0.0
+   },
+   {
+    "rel": "notes/cc-real-5.txt",
+    "outcome": "committed",
+    "birth": 1797614537.3968034,
+    "ctime": 1797614537.3968034,
+    "mtime": 1797614537.0150108,
+    "gap_ms": 0.0
+   }
+  ],
+  "equal": 6,
+  "later": 0,
+  "median_gap_ms": 0.0
+ },
+ "shadowed": {
+  "rows": [
+   {
+    "rel": "notes/cc-shadowed-0.txt",
+    "outcome": "shadow",
+    "birth": 1797614539.3356464,
+    "ctime": 1797614539.3357456,
+    "mtime": 1797614538.864623,
+    "gap_ms": 0.0992
+   },
+   {
+    "rel": "notes/cc-shadowed-1.txt",
+    "outcome": "shadow",
+    "birth": 1797614541.1454682,
+    "ctime": 1797614541.1490893,
+    "mtime": 1797614540.8371575,
+    "gap_ms": 3.6211
+   },
+   {
+    "rel": "notes/cc-shadowed-2.txt",
+    "outcome": "shadow",
+    "birth": 1797614543.0054684,
+    "ctime": 1797614543.0070322,
+    "mtime": 1797614542.7080333,
+    "gap_ms": 1.5638
+   },
+   {
+    "rel": "notes/cc-shadowed-3.txt",
+    "outcome": "shadow",
+    "birth": 1797614544.8014684,
+    "ctime": 1797614544.805034,
+    "mtime": 1797614544.4436464,
+    "gap_ms": 3.5655
+   },
+   {
+    "rel": "notes/cc-shadowed-4.txt",
+    "outcome": "shadow",
+    "birth": 1797614546.6774685,
+    "ctime": 1797614546.6812959,
+    "mtime": 1797614546.371308,
+    "gap_ms": 3.8273
+   },
+   {
+    "rel": "notes/cc-shadowed-5.txt",
+    "outcome": "shadow",
+    "birth": 1797614548.3494685,
+    "ctime": 1797614548.3523707,
+    "mtime": 1797614548.0662918,
+    "gap_ms": 2.9023
+   }
+  ],
+  "equal": 0,
+  "later": 6,
+  "median_gap_ms": 3.2339
+ },
+ "tell": true
+}

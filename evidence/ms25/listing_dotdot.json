@@ -1,0 +1,97 @@
+{
+ "real": [
+  [
+   "start",
+   [
+    ".",
+    "team.log",
+    "..",
+    "old.txt"
+   ]
+  ],
+  [
+   "bot file",
+   [
+    "bot-before.txt",
+    ".",
+    "team.log",
+    "..",
+    "old.txt"
+   ]
+  ],
+  [
+   "own commit",
+   [
+    "bot-before.txt",
+    ".",
+    "team.log",
+    "mine.txt",
+    "..",
+    "old.txt"
+   ]
+  ],
+  [
+   "bot after",
+   [
+    "bot-before.txt",
+    ".",
+    "team.log",
+    "mine.txt",
+    "..",
+    "old.txt",
+    "bot-after.txt"
+   ]
+  ]
+ ],
+ "shadowed": [
+  [
+   "start",
+   [
+    ".",
+    "team.log",
+    "..",
+    "old.txt"
+   ]
+  ],
+  [
+   "bot file",
+   [
+    "bot-before.txt",
+    ".",
+    "team.log",
+    "..",
+    "old.txt"
+   ]
+  ],
+  [
+   "own commit",
+   [
+    "bot-before.txt",
+    ".",
+    "team.log",
+    "mine.txt",
+    "..",
+    "old.txt"
+   ]
+  ],
+  [
+   "bot after",
+   [
+    "bot-before.txt",
+    ".",
+    "team.log",
+    "mine.txt",
+    "..",
+    "old.txt",
+    "bot-after.txt"
+   ]
+  ]
+ ],
+ "same_each_step": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "ok": true
+}

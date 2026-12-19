@@ -1,0 +1,148 @@
+{
+ "rows": [
+  {
+   "shadows": 1,
+   "mode": "sync",
+   "episode_ms_median": 444.7,
+   "committer_rebase_ms_median": 0.36,
+   "worker_lag_ms_median": null,
+   "worker_lag_ms_max": null,
+   "copies_correct": "1 of 1",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 1,
+   "mode": "async",
+   "episode_ms_median": 475.0,
+   "committer_rebase_ms_median": 0.09,
+   "worker_lag_ms_median": 1.46,
+   "worker_lag_ms_max": 2.37,
+   "copies_correct": "1 of 1",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 10,
+   "mode": "sync",
+   "episode_ms_median": 505.2,
+   "committer_rebase_ms_median": 1.578,
+   "worker_lag_ms_median": null,
+   "worker_lag_ms_max": null,
+   "copies_correct": "10 of 10",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 10,
+   "mode": "async",
+   "episode_ms_median": 485.9,
+   "committer_rebase_ms_median": 0.068,
+   "worker_lag_ms_median": 4.58,
+   "worker_lag_ms_max": 5.47,
+   "copies_correct": "10 of 10",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 50,
+   "mode": "sync",
+   "episode_ms_median": 526.6,
+   "committer_rebase_ms_median": 7.052,
+   "worker_lag_ms_median": null,
+   "worker_lag_ms_max": null,
+   "copies_correct": "50 of 50",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 50,
+   "mode": "async",
+   "episode_ms_median": 460.4,
+   "committer_rebase_ms_median": 0.074,
+   "worker_lag_ms_median": 8.43,
+   "worker_lag_ms_max": 9.15,
+   "copies_correct": "50 of 50",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 100,
+   "mode": "sync",
+   "episode_ms_median": 537.5,
+   "committer_rebase_ms_median": 15.061,
+   "worker_lag_ms_median": null,
+   "worker_lag_ms_max": null,
+   "copies_correct": "100 of 100",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 100,
+   "mode": "async",
+   "episode_ms_median": 483.3,
+   "committer_rebase_ms_median": 0.082,
+   "worker_lag_ms_median": 12.64,
+   "worker_lag_ms_max": 23.04,
+   "copies_correct": "100 of 100",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 200,
+   "mode": "sync",
+   "episode_ms_median": 571.3,
+   "committer_rebase_ms_median": 25.315,
+   "worker_lag_ms_median": null,
+   "worker_lag_ms_max": null,
+   "copies_correct": "200 of 200",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 200,
+   "mode": "async",
+   "episode_ms_median": 525.0,
+   "committer_rebase_ms_median": 0.079,
+   "worker_lag_ms_median": 24.56,
+   "worker_lag_ms_max": 33.49,
+   "copies_correct": "200 of 200",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 500,
+   "mode": "sync",
+   "episode_ms_median": 508.2,
+   "committer_rebase_ms_median": 61.679,
+   "worker_lag_ms_median": null,
+   "worker_lag_ms_max": null,
+   "copies_correct": "500 of 500",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  },
+  {
+   "shadows": 500,
+   "mode": "async",
+   "episode_ms_median": 512.3,
+   "committer_rebase_ms_median": 0.067,
+   "worker_lag_ms_median": 49.74,
+   "worker_lag_ms_max": 66.81,
+   "copies_correct": "500 of 500",
+   "worker_idle": true,
+   "absorbed": 0,
+   "errors": []
+  }
+ ]
+}

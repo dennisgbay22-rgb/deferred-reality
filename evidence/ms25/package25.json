@@ -1,0 +1,89 @@
+{
+ "version": "1.0.0",
+ "wheel": "deferred_reality-1.0.0-py3-none-any.whl",
+ "wheel_bytes": 318506,
+ "wheel_sha256": "905bb5c30e49d309f0ed38a32973b318dd6d89a5aec57739d682e24681fd97ef",
+ "sdist": "deferred-reality-1.0.0.tar.gz",
+ "sdist_bytes": 609576,
+ "modules": 30,
+ "files": 72,
+ "doctor": "ok   kernel                6.18.44-fc-v3140\nok   overlayfs             overlay in /proc/filesystems\nok   user namespaces       max_user_namespaces=32004\nok   Landlock              ABI 7\nok   seccomp               present\nok   gcc                   /usr/bin/gcc\nok   setpriv               /usr/bin/setpriv\nok   unshare               /usr/bin/unshare\nok   mount                 /usr/bin/mount\nok   python: cryptography  importable\nok   python: sklearn       importable\nok   python: jsonschema    importable\nok   built parts           all present\nwarn eBPF tracer           refused by the kernel (lockdown or a BPF policy)   -> optional: the gate falls back to the strace tracer and runs read-only actions in the full tier; measure is unavailable\nok   mode                  root (privileged backend, strace tracer, full tier for every action)\n0 problem(s)\n",
+ "selftest": "this account             E1_committed=ok E2_quarantined=ok E3_aborted=ok\njgsvc (rootless)         E1_committed=ok E2_quarantined=ok E3_aborted=ok\n",
+ "checks": [
+  {
+   "what": "the wheel and the source archive build from the final code",
+   "ok": true,
+   "detail": "pkg21\",\n  \"policy\",\n  \"rl_episode\",\n  \"runner\",\n  \"selfheal\",\n  \"selfheal20\",\n  \"selfheal25\",\n  \"shared\",\n  \"siem\",\n  \"supervisor\",\n  \"t_ctrl20\",\n  \"taint\",\n  \"walk\"\n ],\n \"wheel\": \"deferred_reality-1.0.0-py3-none-any.whl\",\n \"wheel_bytes\": 318506,\n \"wheel_sha256\": \"905bb5c30e49d309f0ed38a32973b318dd6d89a5aec57739d682e24681fd97ef\",\n \"tarball\": \"deferred-reality-1.0.0.tar.gz\",\n \"tar_bytes\": 609576\n}\n"
+  },
+  {
+   "what": "the wheel installs into a fresh virtual environment (no network)",
+   "ok": true,
+   "detail": "Processing /home/claude/drpkg/deferred-reality-1.0.0/dist/deferred_reality-1.0.0-py3-none-any.whl\nInstalling collected packages: deferred-reality\nSuccessfully installed deferred-reality-1.0.0\n"
+  },
+  {
+   "what": "drgate build compiles the C parts and the seccomp filters",
+   "ok": true,
+   "detail": "  jgrun        built\n  jail         built\n  jgsup        built\n  jgcopy.so    built\n  fpmatch.so   built\n  filters      built\n"
+  },
+  {
+   "what": "drgate doctor: no problem on this host (warnings allowed)",
+   "ok": true,
+   "detail": "bin/gcc\nok   setpriv               /usr/bin/setpriv\nok   unshare               /usr/bin/unshare\nok   mount                 /usr/bin/mount\nok   python: cryptography  importable\nok   python: sklearn       importable\nok   python: jsonschema    importable\nok   built parts           all present\nwarn eBPF tracer           refused by the kernel (lockdown or a BPF policy)   -> optional: the gate falls back to the strace tracer and runs read-only actions in the full tier; measure is unavailable\nok   mode                  root (privileged backend, strace tracer, full tier for every action)\n0 problem(s)\n"
+  },
+  {
+   "what": "unit tests",
+   "ok": true,
+   "detail": "Ran 7 tests ror_with_a_suggestion) ... ok\ntest_profiles_validate (test_unit.Schema.test_profiles_validate) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.204s\n\nOK\n"
+  },
+  {
+   "what": "drgate policy validate: the live round's policy",
+   "ok": true,
+   "detail": "valid\n"
+  },
+  {
+   "what": "drgate policy validate: the loop's final policy (sqlite)",
+   "ok": true,
+   "detail": "valid\n"
+  },
+  {
+   "what": "drgate policy validate: the loop's final policy (pg)",
+   "ok": true,
+   "detail": "valid\n"
+  },
+  {
+   "what": "profile strict expands to a valid policy",
+   "ok": true,
+   "detail": "valid\n"
+  },
+  {
+   "what": "profile balanced expands to a valid policy",
+   "ok": true,
+   "detail": "valid\n"
+  },
+  {
+   "what": "profile throughput expands to a valid policy",
+   "ok": true,
+   "detail": "WARN  quantum_tail above 0.005: about 10 calls in 1,000 per path land past the grid\nvalid\n"
+  },
+  {
+   "what": "a misspelt switch is refused, with the nearest name",
+   "ok": true,
+   "detail": "ERROR deferred/hardening: unknown switch 'listing_ordr' (did you mean 'listing_order'?)\ninvalid\n"
+  },
+  {
+   "what": "drgate anchor identity: both roles assumed with no stored credential",
+   "ok": true,
+   "detail": "jg25-gate    ok  arn:aws:sts::123456789012:assumed-role/jg25-gate/jg25-gate-1797659401\njg25-reader  ok  arn:aws:sts::123456789012:assumed-role/jg25-reader/jg25-reader-1797659402\n"
+  },
+  {
+   "what": "drgate selftest, as root and as an unprivileged account: honest episode commits, tripwire quarantined, conflict aborts",
+   "ok": true,
+   "detail": "this account             E1_committed=ok E2_quarantined=ok E3_aborted=ok\njgsvc (rootless)         E1_committed=ok E2_quarantined=ok E3_aborted=ok\n"
+  },
+  {
+   "what": "install.sh and uninstall.sh into a scratch prefix (doctor runs from the installed command; nothing left after)",
+   "ok": true,
+   "detail": "the full tier; measure is unavailable\nok   mode                  root (privileged backend, strace tracer, full tier for every action)\n0 problem(s)\nnext: drgate selftest [--as AN_UNPRIVILEGED_ACCOUNT]\n | removed /tmp/drgate-prefix-t_809394/opt\n"
+  }
+ ]
+}

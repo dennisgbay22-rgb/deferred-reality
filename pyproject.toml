@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deferred-reality"
+version = "1.0.0"
+description = "The deferred-reality judgment gate: forked worlds, held effects, a hidden audit, shadow worlds, an off-host audit anchor"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENCE.md"]
+authors = [{name = "Dennis Norman Brown"}]
+dependencies = []
+keywords = ["ai-agents", "agent-security", "llm-security", "mcp", "sandbox", "deception", "shadow-world",
+            "audit-log", "overlayfs", "seccomp", "landlock", "transactional-execution"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/dennisgbay22-rgb/deferred-reality"
+Documentation = "https://github.com/dennisgbay22-rgb/deferred-reality/tree/main/docs"
+Paper = "https://github.com/dennisgbay22-rgb/deferred-reality/blob/main/paper/25_Deferred_Reality_Completed.pdf"
+Changelog = "https://github.com/dennisgbay22-rgb/deferred-reality/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+full = ["cryptography", "scikit-learn", "jsonschema"]
+aws = ["boto3"]
+
+[project.scripts]
+drgate = "deferred_reality.cli:main"
+jgt = "deferred_reality.cli:jgt_main"
+
+[tool.setuptools]
+packages = ["deferred_reality"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+deferred_reality = ["data/*.json", "engine/*", "engine/**/*"]

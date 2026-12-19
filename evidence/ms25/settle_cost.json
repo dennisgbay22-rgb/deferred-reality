@@ -1,0 +1,14 @@
+{
+ "settle_off": {
+  "n": 1500,
+  "median_us": 14.1,
+  "p95_us": 31.8,
+  "ctime_after_birth": 1499
+ },
+ "settle_on": {
+  "n": 1500,
+  "median_us": 15.5,
+  "p95_us": 40.3,
+  "ctime_after_birth": 0
+ }
+}

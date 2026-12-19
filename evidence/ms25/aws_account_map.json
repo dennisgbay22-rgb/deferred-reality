@@ -1,0 +1,75 @@
+{
+ "read_at": "2026-12-19T03:4x+02:00",
+ "account": "123456789012",
+ "plan": {
+  "accountPlanType": "FREE",
+  "accountPlanStatus": "ACTIVE",
+  "remaining_credits_usd": 98.891412,
+  "credits_read_2026_12_18_usd": 99.23,
+  "expires": "2027-06-13"
+ },
+ "organization": "o-exampleorgid",
+ "scp_denies_seen": [
+  "compute: EC2, Lambda, ECS, Lightsail instances, App Runner (explicit deny)",
+  "KMS, CloudHSM",
+  "S3 CreateBucket",
+  "SNS, SQS",
+  "Secrets Manager, SSM",
+  "cloudwatch:PutMetricAlarm (explicit deny in p-llty55a6)"
+ ],
+ "allowed_used": [
+  "IAM (OIDC provider, roles)",
+  "CloudFront (function, distribution)",
+  "CloudWatch Logs",
+  "STS AssumeRoleWithWebIdentity",
+  "Service Quotas reads",
+  "IAM SimulatePrincipalPolicy",
+  "Free Tier and Cost Explorer reads"
+ ],
+ "bedrock_us_east_1": {
+  "inference_quotas_listed_first_1000": 356,
+  "nonzero": [
+   [
+    "On-demand model inference requests per minute for AI21 Labs Jamba 1.5 Large",
+    1.0
+   ],
+   [
+    "On-demand model inference requests per minute for AI21 Labs Jamba 1.5 Mini",
+    1.0
+   ],
+   [
+    "On-demand model inference tokens per minute for AI21 Labs Jamba 1.5 Large",
+    3000.0
+   ],
+   [
+    "Cross-Model Max Tokens Per Day",
+    150000000.0
+   ],
+   [
+    "(mantle endpoint, GPT models) input/output tokens per minute",
+    "8 quotas, 0.1M-20M"
+   ]
+  ],
+  "zero_where_default_nonzero": 341,
+  "example": [
+   "On-demand model inference tokens per minute for Amazon Nova Micro: applied 0, default 4,000,000",
+   "On-demand model inference requests per minute for Amazon Nova Micro: applied 0, default 2,000"
+  ],
+  "converse_amazon.nova-micro-v1:0": "ThrottlingException: Too many tokens per day, please wait before trying again.",
+  "aws_guidance": "AWS Knowledge Center: quotas applied at 0 against non-zero defaults indicate an account-level restriction; contact AWS. Free-plan accounts must upgrade to the paid plan first."
+ },
+ "cost_explorer_2026_12_01_to_19": {
+  "by_service": [
+   [
+    "AWS Data Transfer",
+    0.0
+   ],
+   [
+    "EC2 - Other",
+    0.0
+   ]
+  ],
+  "total_usd": 0.0,
+  "note": "Cost Explorer lags up to a day; one GetCostAndUsage request itself costs 0.01 USD"
+ }
+}

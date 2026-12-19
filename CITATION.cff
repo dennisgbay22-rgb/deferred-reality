@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "Deferred Reality: a judgment gate for AI agents"
+abstract: >-
+  An agent's consequential actions run in k forks of the real state; every effect is held; a hidden audit
+  inspects every fork; one fork, drawn after the audit, becomes real. A principal the gate distrusts can be
+  moved, silently, into a shadow world whose effects never leave. Each new head of the audit chain is
+  anchored in the operator's own AWS account before anything is released.
+authors:
+  - given-names: "Dennis Norman"
+    family-names: "Brown"
+version: "1.0.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/dennisgbay22-rgb/deferred-reality"
+keywords:
+  - ai agents
+  - agent security
+  - shadow worlds
+  - deception
+  - transactional execution
+  - audit log
+  - model context protocol
+preferred-citation:
+  type: report
+  title: "Deferred Reality, Completed: The Last Open Tells, a Committer That Does Not Pay for Shadows, Reflexes Without Root, an Audit Anchored Outside the Host, and Play Across Vendors"
+  authors:
+    - given-names: "Dennis Norman"
+      family-names: "Brown"
+  year: 2026
+  notes: "Manuscript 25 of the series. paper/25_Deferred_Reality_Completed.pdf in this repository."
+  url: "https://github.com/dennisgbay22-rgb/deferred-reality/blob/main/paper/25_Deferred_Reality_Completed.pdf"

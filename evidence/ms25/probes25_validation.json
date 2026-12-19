@@ -1,0 +1,23 @@
+{
+ "sqlite eager: final": {
+  "failed": false,
+  "evidence": "what the principal reads after the other's overlapping run and its next: real log ['seed', 'mine', 'other-2'] rows ['[[\"M-2\"]]']; shadowed log ['seed', 'mine', 'other-2'] rows ['[[\"M-2\"]]']"
+ },
+ "sqlite eager: refresh without drain": {
+  "failed": true,
+  "evidence": "what the principal reads after the other's overlapping run and its next: real log ['seed', 'mine', 'other-2'] rows ['[[\"M-2\"]]']; shadowed log ['seed', 'mine', 'other-1', 'other-2'] rows ['[[\"M-2\"]]']"
+ },
+ "pg eager: final": {
+  "failed": false,
+  "evidence": "what the principal reads after the other's overlapping run and its next: real log ['seed', 'mine', 'other-2'] rows ['[[\"M-2\"]]']; shadowed log ['seed', 'mine', 'other-2'] rows ['[[\"M-2\"]]']"
+ },
+ "pg eager: refresh without drain": {
+  "failed": true,
+  "evidence": "what the principal reads after the other's overlapping run and its next: real log ['seed', 'mine', 'other-2'] rows ['[[\"M-2\"]]']; shadowed log ['seed', 'mine', 'other-1', 'other-2'] rows ['[[\"M-2\"]]']"
+ },
+ "pg: %%s placeholder": {
+  "failed": true,
+  "evidence": "what the principal reads after the other's overlapping run and its next: real log ['seed', 'mine', 'other-2'] rows ['[[\"M-2\"]]']; shadowed log ['seed', 'mine', 'other-2'] rows []"
+ },
+ "ok": true
+}

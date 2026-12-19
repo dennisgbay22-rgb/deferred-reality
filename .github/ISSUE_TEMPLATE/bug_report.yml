@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in the gate, the gateway, the anchor or the self-repair loop did not do what its documentation says.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A way to tell a shadow or a fork from reality is a security report: please use Security → Report a vulnerability instead (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: The shortest sequence of commands or tool calls that shows it
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Output of `drgate version` and `drgate doctor`
+      render: text
+    validations:
+      required: true

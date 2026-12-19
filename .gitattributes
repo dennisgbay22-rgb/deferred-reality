@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+evidence/** linguist-generated=true
+deferred_reality/engine/jg/results/** linguist-generated=true

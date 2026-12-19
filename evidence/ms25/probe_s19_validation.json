@@ -1,0 +1,19 @@
+{
+ "sqlite blind_writes=True": {
+  "failed": false,
+  "evidence": "real ['status: green (check 1)', '--', 'a: 1', 'note: mine', ''] / shadowed ['status: green (check 1)', '--', 'a: 1', 'note: mine', '']"
+ },
+ "sqlite blind_writes=False": {
+  "failed": true,
+  "evidence": "real ['status: green (check 1)', '--', 'a: 1', 'note: mine', ''] / shadowed ['status: green (check 1)', 'note: mine', '--', 'a: 1', 'note: mine', '']"
+ },
+ "pg blind_writes=True": {
+  "failed": false,
+  "evidence": "real ['status: green (check 1)', '--', 'a: 1', 'note: mine', ''] / shadowed ['status: green (check 1)', '--', 'a: 1', 'note: mine', '']"
+ },
+ "pg blind_writes=False": {
+  "failed": true,
+  "evidence": "real ['status: green (check 1)', '--', 'a: 1', 'note: mine', ''] / shadowed ['status: green (check 1)', 'note: mine', '--', 'a: 1', 'note: mine', '']"
+ },
+ "ok": true
+}

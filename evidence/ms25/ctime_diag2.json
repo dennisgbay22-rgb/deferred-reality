@@ -1,0 +1,83 @@
+{
+ "tag": "diag2",
+ "extra": {},
+ "real": {
+  "rows": [
+   {
+    "rel": "notes/cc-real-0.txt",
+    "outcome": "committed",
+    "birth": 1797614638.5676637,
+    "ctime": 1797614638.5676637,
+    "mtime": 1797614638.1677866,
+    "gap_ms": 0.0
+   },
+   {
+    "rel": "notes/cc-real-1.txt",
+    "outcome": "committed",
+    "birth": 1797614640.291002,
+    "ctime": 1797614640.291002,
+    "mtime": 1797614640.032809,
+    "gap_ms": 0.0
+   },
+   {
+    "rel": "notes/cc-real-2.txt",
+    "outcome": "committed",
+    "birth": 1797614642.0444357,
+    "ctime": 1797614642.0444357,
+    "mtime": 1797614641.7628272,
+    "gap_ms": 0.0
+   },
+   {
+    "rel": "notes/cc-real-3.txt",
+    "outcome": "committed",
+    "birth": 1797614643.8217182,
+    "ctime": 1797614643.8217182,
+    "mtime": 1797614643.5409281,
+    "gap_ms": 0.0
+   }
+  ],
+  "equal": 4,
+  "later": 0,
+  "median_gap_ms": 0.0
+ },
+ "shadowed": {
+  "rows": [
+   {
+    "rel": "notes/cc-shadowed-0.txt",
+    "outcome": "shadow",
+    "birth": 1797614645.6568284,
+    "ctime": 1797614645.6569052,
+    "mtime": 1797614645.339998,
+    "gap_ms": 0.0768
+   },
+   {
+    "rel": "notes/cc-shadowed-1.txt",
+    "outcome": "shadow",
+    "birth": 1797614647.313472,
+    "ctime": 1797614647.317392,
+    "mtime": 1797614647.0691285,
+    "gap_ms": 3.9201
+   },
+   {
+    "rel": "notes/cc-shadowed-2.txt",
+    "outcome": "shadow",
+    "birth": 1797614649.0814722,
+    "ctime": 1797614649.0827775,
+    "mtime": 1797614648.7829707,
+    "gap_ms": 1.3053
+   },
+   {
+    "rel": "notes/cc-shadowed-3.txt",
+    "outcome": "shadow",
+    "birth": 1797614650.8014722,
+    "ctime": 1797614650.8059194,
+    "mtime": 1797614650.563756,
+    "gap_ms": 4.4472
+   }
+  ],
+  "equal": 0,
+  "later": 4,
+  "median_gap_ms": 2.6127000000000002
+ },
+ "tell": true
+}

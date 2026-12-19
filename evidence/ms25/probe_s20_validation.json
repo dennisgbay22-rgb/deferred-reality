@@ -1,0 +1,19 @@
+{
+ "sqlite settle_dir=True": {
+  "failed": false,
+  "evidence": "committed files whose change time is later than their birth: real 0 of 5, shadowed 0 of 5"
+ },
+ "sqlite settle_dir=False": {
+  "failed": true,
+  "evidence": "committed files whose change time is later than their birth: real 0 of 5, shadowed 5 of 5"
+ },
+ "pg settle_dir=True": {
+  "failed": false,
+  "evidence": "committed files whose change time is later than their birth: real 0 of 5, shadowed 0 of 5"
+ },
+ "pg settle_dir=False": {
+  "failed": true,
+  "evidence": "committed files whose change time is later than their birth: real 0 of 5, shadowed 5 of 5"
+ },
+ "ok": true
+}

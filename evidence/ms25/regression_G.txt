@@ -1,0 +1,7 @@
+t25_listing.py-root-on exit=0 seconds=27
+t25_listing.py-rootless-on exit=0 seconds=24
+t25_listing.py-root-off exit=0 seconds=27
+t25_listing.py-rootless-off exit=0 seconds=22
+t25_ctime_fs.py-tmpfs exit=0 seconds=2
+t25_ctime_fs.py-ext4 exit=0 seconds=2
+PART G DONE
