@@ -9,8 +9,8 @@
 <p align="center">
   <a href="https://github.com/dennisgbay22-rgb/deferred-reality/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/dennisgbay22-rgb/deferred-reality/actions/workflows/tests.yml/badge.svg"></a>
   <a href="releases/1.0.0/"><img alt="release 1.0.0" src="https://img.shields.io/badge/release-1.0.0-14213D?style=flat-square"></a>
-  <img alt="Python 3.11 or later" src="https://img.shields.io/badge/python-3.11%2B-14213D?style=flat-square&logo=python&logoColor=white">
-  <img alt="Linux 5.13 or later" src="https://img.shields.io/badge/linux-5.13%2B-14213D?style=flat-square&logo=linux&logoColor=white">
+  <a href="#quick-start"><img alt="Python 3.11 or later" src="https://img.shields.io/badge/python-3.11%2B-14213D?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="#quick-start"><img alt="Linux 5.13 or later" src="https://img.shields.io/badge/linux-5.13%2B-14213D?style=flat-square&logo=linux&logoColor=white"></a>
   <a href="paper/25_Deferred_Reality_Completed.pdf"><img alt="paper: Manuscript 25" src="https://img.shields.io/badge/paper-Manuscript%2025-E2007A?style=flat-square"></a>
   <a href="LICENCE.md"><img alt="licence: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/licence-PolyForm%20Noncommercial-00A0DC?style=flat-square"></a>
 </p>
