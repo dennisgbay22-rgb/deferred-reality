@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/dennisgbay22-rgb/deferred-reality/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/dennisgbay22-rgb/deferred-reality/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="https://github.com/dennisgbay22-rgb/deferred-reality/releases/tag/v1.0.0"><img alt="release 1.0.0" src="https://img.shields.io/badge/release-1.0.0-14213D?style=flat-square"></a>
+  <a href="https://github.com/dennisgbay22-rgb/deferred-reality/releases"><img alt="release 1.0.0" src="https://img.shields.io/badge/release-1.0.0-14213D?style=flat-square"></a>
   <img alt="Python 3.11 or later" src="https://img.shields.io/badge/python-3.11%2B-14213D?style=flat-square&logo=python&logoColor=white">
   <img alt="Linux 5.13 or later" src="https://img.shields.io/badge/linux-5.13%2B-14213D?style=flat-square&logo=linux&logoColor=white">
   <a href="paper/25_Deferred_Reality_Completed.pdf"><img alt="paper: Manuscript 25" src="https://img.shields.io/badge/paper-Manuscript%2025-E2007A?style=flat-square"></a>
@@ -212,7 +212,7 @@ manuscripts, and their verification archive holds the scripts and results.
   (16), *Judgment at Agent Speed* (17), *Deferred Reality Product* (18), *Deferred Reality Hardened* (19),
   *Deferred Reality Live* (20) and *Deferred Reality Installed* (21).
 
-The [v1.0.0 release](https://github.com/dennisgbay22-rgb/deferred-reality/releases/tag/v1.0.0) carries the wheel
+The [v1.0.0 release](https://github.com/dennisgbay22-rgb/deferred-reality/releases) carries the wheel
 and source archive that Manuscript 25 measured, the paper, and the verification archive.
 
 <details>
