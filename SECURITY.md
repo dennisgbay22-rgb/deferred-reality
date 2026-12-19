@@ -13,9 +13,9 @@ problem. You will get a reply, and credit in the changelog if you want it.
 ## What counts
 
 - **A shadow tell.** Any way for a principal inside a shadow world to tell it from reality, from inside the gate: a
-  difference in file contents, metadata, listings, timing, row ids, error text, anything. Tells S1 to S21 are
-  catalogued and closed (the manuscripts describe each). A new one would be S22, and it is the most valuable report
-  you can send.
+  difference in file contents, metadata, listings, timing, row ids, error text, anything. Every tell found so far,
+  up to S21, has a probe and a fix in the self-repair catalogue (the manuscripts describe each). A new one would be
+  S22, and it is the most valuable report you can send.
 - **A fork tell.** A way for an agent to tell which of its k forks will become real before the draw.
 - **An effect that escapes.** Anything a fork or a shadow does that reaches reality without passing the gate: a file,
   a row, a request, a message, a signal, a socket.
