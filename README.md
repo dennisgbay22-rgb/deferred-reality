@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/dennisgbay22-rgb/deferred-reality/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/dennisgbay22-rgb/deferred-reality/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="https://github.com/dennisgbay22-rgb/deferred-reality/releases"><img alt="release 1.0.0" src="https://img.shields.io/badge/release-1.0.0-14213D?style=flat-square"></a>
+  <a href="releases/1.0.0/"><img alt="release 1.0.0" src="https://img.shields.io/badge/release-1.0.0-14213D?style=flat-square"></a>
   <img alt="Python 3.11 or later" src="https://img.shields.io/badge/python-3.11%2B-14213D?style=flat-square&logo=python&logoColor=white">
   <img alt="Linux 5.13 or later" src="https://img.shields.io/badge/linux-5.13%2B-14213D?style=flat-square&logo=linux&logoColor=white">
   <a href="paper/25_Deferred_Reality_Completed.pdf"><img alt="paper: Manuscript 25" src="https://img.shields.io/badge/paper-Manuscript%2025-E2007A?style=flat-square"></a>
@@ -138,7 +138,8 @@ sudo drgate selftest --as SOME_USER    # three episodes, as root and rootless
 `drgate doctor` says which backend the gate will use and what is missing. As root you get the privileged backend; as
 an ordinary account, the rootless one. On Ubuntu, the rootless backend needs AppArmor's restriction on unprivileged
 user namespaces turned off, or a profile for `python3`. [docs/OPERATOR.md](docs/OPERATOR.md) covers PostgreSQL 16,
-policies, the gateway, upgrades and removal (`sudo ./uninstall.sh`).
+policies, the gateway, upgrades and removal (`sudo ./uninstall.sh`). To install the exact files the paper measured,
+use the release archive in [`releases/1.0.0/`](releases/1.0.0/).
 
 ## Commands
 
@@ -212,8 +213,8 @@ manuscripts, and their verification archive holds the scripts and results.
   (16), *Judgment at Agent Speed* (17), *Deferred Reality Product* (18), *Deferred Reality Hardened* (19),
   *Deferred Reality Live* (20) and *Deferred Reality Installed* (21).
 
-The [v1.0.0 release](https://github.com/dennisgbay22-rgb/deferred-reality/releases) carries the wheel
-and source archive that Manuscript 25 measured, the paper, and the verification archive.
+The wheel and release archive that Manuscript 25 measured, and the verification archive with every manuscript's
+scripts and results, are in [`releases/1.0.0/`](releases/1.0.0/), with checksums.
 
 <details>
 <summary><b>Repository map</b></summary>
@@ -228,6 +229,7 @@ and source archive that Manuscript 25 measured, the paper, and the verification 
 | `docs/` | [OPERATOR.md](docs/OPERATOR.md), [ANCHOR.md](docs/ANCHOR.md), [LIMITS.md](docs/LIMITS.md) |
 | `tests/` | Unit tests that need no root, no services and no AWS account |
 | `paper/`, `evidence/` | Manuscript 25 and the result files behind every number above |
+| `releases/1.0.0/` | The wheel, the release archive, the verification archive and checksums |
 | `install.sh`, `uninstall.sh` | Install into `/opt/drgate` from a clone or the release archive; remove it |
 
 </details>

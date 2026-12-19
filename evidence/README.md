@@ -1,9 +1,9 @@
 # Evidence
 
 These are the result files behind every number in the README and in Manuscript 25
-([paper/25_Deferred_Reality_Completed.pdf](../paper/25_Deferred_Reality_Completed.pdf)), produced by the final code.
+([paper/25_Deferred_Reality_Completed.pdf](../paper/25_Deferred_Reality_Completed.pdf)), produced by its experiments.
 The complete record, with the experiment scripts, raw live-round transcripts, daemon logs and every earlier
-manuscript's results, is `verification_scripts.zip` on the [v1.0.0 release](https://github.com/dennisgbay22-rgb/deferred-reality/releases)
+manuscript's results, is [`releases/1.0.0/verification_scripts.zip`](../releases/1.0.0/verification_scripts.zip)
 (folder `ms25_completed/`).
 
 | Claim | Files in `ms25/` |

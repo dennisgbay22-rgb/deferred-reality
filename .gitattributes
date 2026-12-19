@@ -3,3 +3,6 @@
 *.png binary
 evidence/** linguist-generated=true
 deferred_reality/engine/jg/results/** linguist-generated=true
+*.whl binary
+*.gz binary
+*.zip binary
