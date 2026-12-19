@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "PolyForm-Noncommercial-1.0.0"
 license-files = ["LICENCE.md"]
-authors = [{name = "Dennis Norman Brown"}]
+authors = [{name = "Dennis Norman Brown", email = "dennisgbay22@gmail.com"}]
 dependencies = []
 keywords = ["ai-agents", "agent-security", "llm-security", "mcp", "sandbox", "deception", "shadow-world",
             "audit-log", "overlayfs", "seccomp", "landlock", "transactional-execution"]

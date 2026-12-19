@@ -10,6 +10,7 @@ abstract: >-
 authors:
   - given-names: "Dennis Norman"
     family-names: "Brown"
+    email: "dennisgbay22@gmail.com"
 version: "1.0.0"
 date-released: "2026-12-19"
 repository-code: "https://github.com/dennisgbay22-rgb/deferred-reality"

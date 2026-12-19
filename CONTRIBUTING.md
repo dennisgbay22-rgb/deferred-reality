@@ -5,8 +5,8 @@ Thank you for looking. A few things to know first.
 ## The licence
 
 The code is under the [PolyForm Noncommercial License 1.0.0](LICENCE.md). You may use, change and share it for any
-noncommercial purpose. Commercial use needs a separate licence from the author,
-[Dennis Norman Brown](https://github.com/dennisgbay22-rgb). By sending a change, you agree that it may be distributed
+noncommercial purpose. Commercial use needs a separate licence from the author, Dennis Norman Brown
+([dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com)). By sending a change, you agree that it may be distributed
 under the same terms.
 
 ## Run the checks

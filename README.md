@@ -252,9 +252,15 @@ GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
 ## Licence
 
 [PolyForm Noncommercial License 1.0.0](LICENCE.md). You may use, change and share the software for any noncommercial
-purpose, including research, teaching and personal projects. Commercial use needs a separate licence from the author.
+purpose, including research, teaching and personal projects. For commercial use, ask the author for a separate
+licence at [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com).
 
 Required Notice: Copyright 2026, Dennis Norman Brown, (https://github.com/dennisgbay22-rgb/installed-gate)
+
+## Contact
+
+Dennis Norman Brown: [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com), for licensing, collaboration or
+questions. Please report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
 ---
 

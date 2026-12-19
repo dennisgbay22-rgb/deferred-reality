@@ -1,14 +1,25 @@
-# Security
+# Security policy
 
 Deferred Reality is a security product, so a flaw in it is a flaw in someone's defences. Please report one privately
-first.
+first, not in a public issue.
 
-## How to report
+## Supported versions
 
-Use **Security → Report a vulnerability** on this repository, or contact the author,
-[Dennis Norman Brown](https://github.com/dennisgbay22-rgb), through GitHub. Include the version (`drgate version`),
-the backend (`drgate doctor`'s `mode` line), the policy you ran, and the shortest sequence of calls that shows the
-problem. You will get a reply, and credit in the changelog if you want it.
+| Version | Supported |
+|---|---|
+| 1.0.x | Yes |
+
+## Reporting a vulnerability
+
+Report it privately in either of two ways:
+
+- **On GitHub (preferred):** use **Security → Report a vulnerability** on this repository.
+- **By e-mail:** write to Dennis Norman Brown at [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com), with
+  "deferred-reality security" in the subject.
+
+Include the version (`drgate version`), the backend (`drgate doctor`'s `mode` line), the policy you ran, and the
+shortest sequence of calls that shows the problem. You will get a reply, and credit in the changelog if you want it.
+Please give a fix the chance to ship before you publish the details.
 
 ## What counts
 
