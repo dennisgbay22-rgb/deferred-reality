@@ -201,6 +201,16 @@ Stated as plainly as the features. The full list is in [docs/LIMITS.md](docs/LIM
   scripted.
 - On a kernel that refuses eBPF even to root, the root backend has no reflex tier and traces with strace.
 
+## Project status
+
+Deferred Reality is an independent research prototype. It was built and tested on free tiers and personal resources,
+and has no dedicated funding. Further development, hardening and production features depend on interest and support.
+
+- **Research and other noncommercial use** is free under the [licence](#licence).
+- **Commercial use** needs a separate licence, available on request.
+- **Contributions, collaboration and grant support** are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), or write to
+  [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com).
+
 ## The research behind it
 
 The gate is the product of a numbered research series by Dennis Norman Brown. Every claim it makes is measured in the
