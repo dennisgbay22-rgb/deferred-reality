@@ -4,8 +4,8 @@
   python3 commercial/keys/build_addon.py SRC --version 1.1.0 [--min-drgate 1.1.0] [--recipient HEX] [--out DIR]
 
 SRC mirrors drgate's engine folder (deferred_reality/engine/jg): jgd.py, aws25/..., pro_profiles.json. The add-on's
-sources live in a private repository, not here. This writes two files to publish together (by default as the assets
-of the `pro` release of the public repository, which the licence server reads):
+sources live in a private repository, not here. This writes two files to publish together, on the public
+repository's `addon` branch, where the licence server reads them (ADDON_BASE_URL):
 
   drgate-pro.json   the manifest: version, SHA-256 and size of the archive, and the SHA-256 of every file
   drgate-pro.enc    the archive, encrypted to the licence server's add-on key: only the server can open it

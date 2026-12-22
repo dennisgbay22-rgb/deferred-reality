@@ -42,8 +42,9 @@ licence key that lets the licence itself be exchanged for a fresh one. `exp` is 
 
 ## The Pro add-on
 
-The paid parts of drgate are not in the public code. They are published encrypted, as the assets `drgate-pro.json`
-(the manifest) and `drgate-pro.enc` of the repository's `pro` release (`ADDON_BASE_URL`). `drgate-pro.enc` is sealed
+The paid parts of drgate are not in the public code. They are published encrypted, as `drgate-pro.json` (the
+manifest) and `drgate-pro.enc` on the repository's `addon` branch, which holds nothing else (`ADDON_BASE_URL`, read
+through raw.githubusercontent.com). `drgate-pro.enc` is sealed
 to this server's X25519 key (`ADDON_PRIVATE_KEY_HEX`, made inside Cloudflare): `DRPRO1`, an ephemeral public key, a
 nonce, then AES-256-GCM with a key from HKDF-SHA256. The server opens it only for a valid Pro or Team licence, checks it
 against the manifest, keeps the opened archive in KV (`addon:<sha256>`), and signs the manifest with the licence key so
@@ -51,7 +52,10 @@ drgate can check every file before it writes one. To publish a new build:
 
 ```bash
 python3 commercial/keys/build_addon.py ../deferred-reality-pro/files --version 1.1.1   # writes dist/
-gh release upload pro dist/drgate-pro.json dist/drgate-pro.enc --clobber
+git switch addon                     # the branch that holds only the sealed build
+cp dist/drgate-pro.json dist/drgate-pro.enc .
+git commit -am "Pro add-on 1.1.1, sealed" && git push origin addon
+git switch main
 ```
 
 ## Develop and test

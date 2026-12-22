@@ -46,9 +46,9 @@ removes an anchor ([docs/ANCHOR.md](../docs/ANCHOR.md)).
   drgate (`drgate_license/verifier.py`).
 - **Pro add-on key:** an X25519 key made inside Cloudflare, kept only as the Worker secret `ADDON_PRIVATE_KEY_HEX`.
   Its public key, `9c23d7624d7c58f5517dc60f42c252fe33f7f09427ad8a9bee8e51ee2e403003`, is what `keys/build_addon.py`
-  seals each build to. The sealed build is published as the assets `drgate-pro.json` and `drgate-pro.enc` of this
-  repository's `pro` release (`ADDON_BASE_URL`); without the key it cannot be opened. Its source is kept in the
-  private repository `deferred-reality-pro`.
+  seals each build to. The sealed build is published as `drgate-pro.json` and `drgate-pro.enc` on this repository's
+  `addon` branch, which holds nothing else (`ADDON_BASE_URL`); without the key it cannot be opened. Its source is not
+  in this repository.
 - **Trials:** a trial's licence ends with the trial plus `TRIAL_GRACE_HOURS` (24); a paid licence keeps `GRACE_DAYS`
   (7). A key checked before its first subscription event gets a licence for `PENDING_HOURS` (24) only.
 - **Landing page:** <https://deferred-reality.pages.dev> (Pages project `deferred-reality`). Its trial buttons use the
@@ -109,8 +109,11 @@ refunds), link them from the landing page, and have them reviewed by a lawyer.
   drgate installs it at the next `activate`, `refresh` or renewal:
 
   ```bash
-  python3 commercial/keys/build_addon.py ../deferred-reality-pro/files --version 1.1.1
-  gh release upload pro dist/drgate-pro.json dist/drgate-pro.enc --clobber
+  python3 commercial/keys/build_addon.py ../deferred-reality-pro/files --version 1.1.1   # writes dist/
+  git switch addon                     # the branch that holds only the sealed build
+  cp dist/drgate-pro.json dist/drgate-pro.enc .
+  git commit -am "Pro add-on 1.1.1, sealed" && git push origin addon
+  git switch main
   ```
 
 ## Limits

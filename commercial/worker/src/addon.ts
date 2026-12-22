@@ -1,5 +1,5 @@
 // The Pro add-on: the paid parts of drgate, kept out of the public code. Each build is published encrypted
-// (drgate-pro.json and drgate-pro.enc at ADDON_BASE_URL, a GitHub release); only this server holds the key that opens
+// (drgate-pro.json and drgate-pro.enc at ADDON_BASE_URL, the repository's addon branch); only this server holds the key that opens
 // it, and it hands the archive only to holders of a valid Pro or Team licence, with a manifest signed by the licence
 // key so drgate can check what it installs.
 //

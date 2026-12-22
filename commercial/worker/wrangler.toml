@@ -23,8 +23,8 @@ POLAR_PRODUCT_PRO = "cde21fc0-ce94-487e-bb20-83cb0c3aaafa"
 POLAR_PRODUCT_TEAM = "6d26c7c3-3de1-4964-9caf-bdf6388e7bee"
 POLAR_BENEFIT_PRO = "ebb3e49b-4561-4d40-9db8-7f0178c7d3c0"
 POLAR_BENEFIT_TEAM = "9f4b9cb0-613f-42fe-8b7d-bd33012d8890"
-# where the encrypted Pro add-on is published (assets drgate-pro.json and drgate-pro.enc of the `pro` release)
-ADDON_BASE_URL = "https://github.com/dennisgbay22-rgb/deferred-reality/releases/download/pro"
+# where the sealed Pro add-on is published (drgate-pro.json and drgate-pro.enc on the repository's `addon` branch)
+ADDON_BASE_URL = "https://raw.githubusercontent.com/dennisgbay22-rgb/deferred-reality/addon"
 
 # Add these as plain-text variables once the Paystack plans exist (Cloudflare dashboard: Workers > drgate-license >
 # Settings > Variables and Secrets), or here before a deploy:
