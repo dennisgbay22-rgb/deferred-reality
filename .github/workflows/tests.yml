@@ -29,16 +29,52 @@ jobs:
           python -m pip install .
       - name: Unit tests (no root, no services, no AWS account)
         run: python -m unittest discover -s tests -v
+      - name: The public wheel carries none of the Pro add-on
+        run: |
+          python -m pip wheel --no-deps -q -w "$RUNNER_TEMP/wheel" .
+          python - "$RUNNER_TEMP"/wheel/*.whl <<'PY'
+          import sys, zipfile
+          paid = {'pro_profiles', 'jgd', 'anchor', 'anchorcli', 'deploy_anchor', 'oidc', 'live_bedrock',
+                  'judge_bedrock', 'providers', 'fork_brief25', 'shadow_brief25'}
+          names = zipfile.ZipFile(sys.argv[1]).namelist()
+          found = [n for n in names if n.rsplit('/', 1)[-1].split('.')[0] in paid
+                   or n.endswith(('.drgate-pro.json', '.pyc'))]
+          sys.exit('Pro add-on or compiled files in the public wheel: %s' % found if found else 0)
+          PY
       - name: Policy as code
         run: |
           drgate version
-          for p in strict balanced throughput; do
+          for p in strict balanced; do
             drgate policy expand "$p" > "$RUNNER_TEMP/$p.json"
             drgate policy validate "$RUNNER_TEMP/$p.json"
           done
+          # throughput is a Pro profile in the Pro add-on, which is not in the public code: drgate refuses it with
+          # exit status 3 and says how to get it
+          rc=0; drgate policy expand throughput > /dev/null 2> "$RUNNER_TEMP/gate.txt" || rc=$?
+          if [ "$rc" != 3 ]; then cat "$RUNNER_TEMP/gate.txt" >&2; exit 1; fi
+          drgate license status
           drgate policy validate deferred_reality/data/final_sqlite.json
           drgate policy validate deferred_reality/data/final_pg.json
           echo '{"deferred":{"hardening":{"listing_ordr":true}}}' > "$RUNNER_TEMP/misspelt.json"
           if drgate policy validate "$RUNNER_TEMP/misspelt.json"; then
             echo "a misspelt switch was accepted" >&2; exit 1
           fi
+
+  worker:
+    name: Licence server (Cloudflare Worker)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: commercial/worker
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Tests (webhooks, tokens, and drgate against the server end to end)
+        run: node --experimental-strip-types --disable-warning=ExperimentalWarning --test test/*.test.ts
+      - name: Type check
+        run: npx -y -p typescript@5.9 tsc -p .

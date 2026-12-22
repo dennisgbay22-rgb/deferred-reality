@@ -153,6 +153,7 @@ use the release archive in [`releases/1.0.0/`](releases/1.0.0/).
 | `drgate heal --db sqlite` / `--db pg` | The self-repair loop: 53 probes, each failure's fix applied and kept only if the probe then passes |
 | `drgate anchor deploy` / `status` / `identity` / `verify` / `remove` | The off-host audit anchor in your AWS account |
 | `drgate live-daemon`, `jgt` | The live evaluation harness: the shadow game, the fork game, honest episodes, any model provider |
+| `drgate license status` / `activate KEY` / `refresh` | The plan this machine is on; activate a licence key (checked offline from then on); renew it after the plan renews |
 
 ## Policy as code
 
@@ -201,13 +202,33 @@ Stated as plainly as the features. The full list is in [docs/LIMITS.md](docs/LIM
   scripted.
 - On a kernel that refuses eBPF even to root, the root backend has no reflex tier and traces with strace.
 
+## Plans
+
+| | Community | Pro | Team |
+|---|---|---|---|
+| Price | Free | $29 a month | $149 a month |
+| Free trial | | 7 days | 7 days |
+| Use | Noncommercial | Commercial | Commercial |
+| The gate; `build`, `doctor` and `selftest`; the strict and balanced profiles; the gateway and the self-repair loop on SQLite | ✓ | ✓ | ✓ |
+| The throughput profile; the live evaluation harness | | ✓ | ✓ |
+| PostgreSQL for the gateway and the self-repair loop; the audit anchor in your AWS account | | | ✓ |
+
+Plans are at [deferred-reality.pages.dev](https://deferred-reality.pages.dev/#plans). Pro and Team start with a 7-day
+free trial. After checkout, run `drgate license activate YOUR-LICENCE-KEY`: it saves the licence and installs the Pro
+add-on, which holds the Pro and Team features. They are not in this repository; 1.0.0, the release Manuscript 25
+measured, still has them. The licence is checked offline: drgate contacts the licence server only to activate, to
+renew a licence that runs out within two days (before a paid command), or to fetch an add-on update, and nothing on the
+Community plan ever waits for it. When no licence on a machine is valid any more, drgate removes the add-on. A command
+that needs a plan this machine doesn't have exits with status 3 and says how to get one. How the sales side works is in
+[commercial/README.md](commercial/README.md).
+
 ## Project status
 
 Deferred Reality is an independent research prototype. It was built and tested on free tiers and personal resources,
 and has no dedicated funding. Further development, hardening and production features depend on interest and support.
 
 - **Research and other noncommercial use** is free under the [licence](#licence).
-- **Commercial use** needs a separate licence, available on request.
+- **Commercial use** needs a Pro or Team licence: see [Plans](#plans).
 - **Contributions, collaboration and grant support** are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), or write to
   [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com).
 
@@ -237,6 +258,7 @@ scripts and results, are in [`releases/1.0.0/`](releases/1.0.0/), with checksums
 | `deferred_reality/engine/ms15_dropin/` | Manuscript 15's drop-in rules |
 | `deferred_reality/data/` | The policy schema and the self-repair loop's final policies |
 | `docs/` | [OPERATOR.md](docs/OPERATOR.md), [ANCHOR.md](docs/ANCHOR.md), [LIMITS.md](docs/LIMITS.md) |
+| `commercial/` | Selling it: the offline licence check (`drgate_license/`), the licence server (`worker/`, a Cloudflare Worker), the landing page (`site/`) and the signing-key tools (`keys/`) |
 | `tests/` | Unit tests that need no root, no services and no AWS account |
 | `paper/`, `evidence/` | Manuscript 25 and the result files behind every number above |
 | `releases/1.0.0/` | The wheel, the release archive, the verification archive and checksums |
