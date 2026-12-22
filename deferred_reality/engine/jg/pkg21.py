@@ -233,11 +233,14 @@ PROFILES={
  'balanced':dict(switches=dict(view_quantum_ms='auto',quantum_tail=0.001,late_fork=True,k_late=2,witnesses='tls',uniform_views=True,telemetry='silent'),
                gives_up='a call slower than the tool\'s 99.9th percentile lands one grid step later (about 1 call in 1,000 per path); the '
                         'grid itself is shared and rises when any slow path is busy (it says that, never whose); turns before the first '
-                        'consequential call run once, so an agent knows when its episode began (it never learns which fork is real)'),
- 'throughput':dict(switches=dict(view_quantum_ms='auto',quantum_tail=0.01,late_fork=True,k_late=2,witnesses='tls',uniform_views=True,telemetry='silent'),
-               gives_up='as balanced, with about 1 call in 100 past the grid: an agent that makes thousands of calls can tell a slower '
-                        'path by the overflow rate; use only where shadows are not relied on')}
+                        'consequential call run once, so an agent knows when its episode began (it never learns which fork is real)')}
+# More profiles come with the Pro add-on, which drgate installs next to this file (pro_profiles.json).
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pro_profiles.json')) as _f: PROFILES.update(json.load(_f))
+except (OSError,ValueError): pass
 def expand(profile,base=None):
+    if profile not in PROFILES:
+        raise ValueError('unknown profile %r%s'%(profile,'; it comes with the Pro add-on (drgate license activate)' if profile=='throughput' else ''))
     p=copy.deepcopy(base) if base else dict(deferred=dict(hardening={}))
     h=p.setdefault('deferred',{}).setdefault('hardening',{}); h.update(PROFILES[profile]['switches']); p['deferred']['profile']=profile
     # Manuscript 25 (found by the package's tests): a profile that forks late, expanded without a base policy, named no
@@ -283,4 +286,6 @@ if __name__=='__main__':
         for x in e: print('ERROR',x)
         for x in w: print('WARN ',x)
         print('valid' if not e else 'invalid'); sys.exit(1 if e else 0)
-    elif cmd=='expand': print(json.dumps(expand(sys.argv[2],json.load(open(sys.argv[3])) if len(sys.argv)>3 else None),indent=1))
+    elif cmd=='expand':
+        try: print(json.dumps(expand(sys.argv[2],json.load(open(sys.argv[3])) if len(sys.argv)>3 else None),indent=1))
+        except ValueError as e: print(e,file=sys.stderr); sys.exit(2)

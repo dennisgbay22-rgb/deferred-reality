@@ -135,7 +135,9 @@ class Deferred:
         genesis event, so the auditor knows which key verifies the heads that follow."""
         a=getattr(self,'anchor',None)
         if a is not None and getattr(self,'_anchor_log',None) is self.audit_log: return a
-        import sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'aws25')); import anchor as AN
+        import sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'aws25'))
+        try: import anchor as AN
+        except ImportError: raise RuntimeError('the audit anchor (anchor: cwlogs) comes with the Team add-on: drgate license activate')
         hd=self.hard()
         if a is None: a=self.anchor=AN.Anchor(AN.load_conf(hd.get('anchor_conf')),heartbeat=float(hd.get('anchor_heartbeat_s',60)))
         self.anchor_pub=self.audit_log.pub_bytes().hex(); a.genesis(self.anchor_pub); self._anchor_log=self.audit_log

@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.1.0 (plans and licences)
+
+Added:
+- **Plans.** Community stays free for noncommercial use. Pro adds commercial use, the throughput profile and the live
+  evaluation harness; Team adds PostgreSQL for the gateway and the self-repair loop, and the audit anchor. A command
+  that needs a plan this machine doesn't have exits with status 3 and says where to get one; `anchor status` and
+  `anchor remove` stay open on every plan.
+- **`drgate license status`, `activate` and `refresh`.** A licence is an Ed25519-signed token, found from
+  `--license`, `DRGATE_LICENSE`, `~/.config/drgate/license.key` or `/etc/drgate/license.key`, and checked offline
+  (with `cryptography` when installed, otherwise the pure-Python verifier). Licence keys travel in a request body, never
+  a URL, and the licence file is written 0600.
+- **The Pro add-on.** The paid parts (the throughput profile, the live evaluation harness, and the audit anchor
+  tools with their OpenID Connect issuer) are no longer in the public code. `drgate license activate` and `refresh`
+  fetch them from the licence server, which hands them only to a valid Pro or Team licence. drgate checks the server's
+  signature, the build's size and SHA-256, and every file in it before writing one; links, devices, unlisted files and
+  unsafe paths are refused. When no licence on the machine is valid any more, drgate removes the files it installed
+  (only unchanged ones, with their compiled copies).
+- **Free trial.** Pro and Team start with a 7-day free trial. A trial's licence ends with the trial (plus
+  `TRIAL_GRACE_HOURS`, 24); a paid licence keeps seven days' grace; a failed payment keeps the plan only for the grace
+  period from the first failure, and a trial whose first charge failed gets only the trial's grace.
+- **Automatic renewal.** Before a Pro or Team command, drgate renews a saved licence that runs out within two days, at
+  most once an hour; `DRGATE_OFFLINE=1` turns it off. Community commands never contact the server.
+- **The licence server** (`commercial/worker`): a Cloudflare Worker with Workers KV that takes Polar and Paystack
+  webhooks (signatures verified, out-of-order events dropped), exchanges licence keys for licences, and serves the
+  add-on, which it opens with an X25519 key that exists only in Cloudflare.
+- **The landing page** (`commercial/site`), published on Cloudflare Pages.
+- Tests: 38 for licences, the add-on, renewal and removal in `tests/test_license.py`; 35 for the Worker, including
+  trials and a copy of drgate installing the add-on from the Worker end to end; a shared test-only key proves the
+  Python and Worker signers agree byte for byte.
+
+Moved to the Pro add-on: `jgd.py`, `aws25/anchor.py`, `deploy_anchor.py`, `oidc.py`, `live_bedrock.py`,
+`judge_bedrock.py`, `providers.py`, the fork and shadow briefs, and `anchorcli.py`, with their tests. The gate itself is
+unchanged from 1.0.0, the release Manuscript 25 measured.
+
 ## 1.0.0 (Manuscript 25: Deferred Reality, Completed)
 
 Closed:
