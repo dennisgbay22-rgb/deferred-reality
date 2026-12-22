@@ -51,8 +51,10 @@ removes an anchor ([docs/ANCHOR.md](../docs/ANCHOR.md)).
   in this repository.
 - **Trials:** a trial's licence ends with the trial plus `TRIAL_GRACE_HOURS` (24); a paid licence keeps `GRACE_DAYS`
   (7). A key checked before its first subscription event gets a licence for `PENDING_HOURS` (24) only.
-- **Landing page:** <https://deferred-reality.pages.dev> (Pages project `deferred-reality`). Its trial buttons use the
-  Polar checkout links in `site/checkout.js`; that small file is all that changes when links are added.
+- **Landing page:** <https://deferred-reality.pages.dev> (Pages project `deferred-reality`). Its trial buttons link
+  straight to the Polar checkout links, written into `site/index.html` so that people and AI tools, which don't run
+  the page's scripts, see the same buttons. `site/checkout.js` can replace a link, and holds the Paystack links once
+  there are some.
 - **Polar** (production organization `deferred-reality`, set up with Polar's own `setup-polar` skill):
   - Products: Deferred Reality Pro, $29 a month (`cde21fc0-ce94-487e-bb20-83cb0c3aaafa`), and Deferred Reality Team,
     $149 a month (`6d26c7c3-3de1-4964-9caf-bdf6388e7bee`), with metadata `tier` set to `pro` or `team`, and a 7-day
@@ -93,7 +95,8 @@ token and the webhook secret. What remains is yours, in Polar's dashboard:
      "https://drgate-license.dennisgbay22.workers.dev/v1/admin/licenses?email=buyer@example.com"
    ```
 
-**The landing page**: add the Paystack payment pages to `site/checkout.js`, then publish it again (below).
+**The landing page**: add the Paystack payment pages to `site/checkout.js` (it shows the rand buttons once they
+have links), then publish it again (below).
 
 **Commercial licence terms**: Pro and Team sell commercial use, but the only licence in this repository is PolyForm
 Noncommercial. Before the first sale, write the terms a paying customer gets (what they may do, seats, support,
