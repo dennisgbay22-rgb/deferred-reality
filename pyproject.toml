@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deferred-reality"
-version = "1.1.0"
+version = "1.0.0"
 description = "The deferred-reality judgment gate: forked worlds, held effects, a hidden audit, shadow worlds, an off-host audit anchor"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -44,21 +44,8 @@ drgate = "deferred_reality.cli:main"
 jgt = "deferred_reality.cli:jgt_main"
 
 [tool.setuptools]
-packages = ["deferred_reality", "drgate_license"]
+packages = ["deferred_reality"]
 include-package-data = true
-
-[tool.setuptools.package-dir]
-drgate_license = "commercial/drgate_license"
 
 [tool.setuptools.package-data]
 deferred_reality = ["data/*.json", "engine/*", "engine/**/*"]
-
-[tool.setuptools.exclude-package-data]
-# never ship caches, parts built for one machine, or the Pro add-on (should drgate have installed it into this checkout)
-deferred_reality = [
-  "*.pyc", "*/__pycache__/*", "engine/jg/bin/*",
-  "engine/jg/.drgate-pro.json", "engine/jg/pro_profiles.json", "engine/jg/jgd.py",
-  "engine/jg/aws25/anchor.py", "engine/jg/aws25/anchorcli.py", "engine/jg/aws25/deploy_anchor.py",
-  "engine/jg/aws25/oidc.py", "engine/jg/aws25/live_bedrock.py", "engine/jg/aws25/judge_bedrock.py",
-  "engine/jg/aws25/providers.py", "engine/jg/aws25/*_brief25.md",
-]

@@ -7,9 +7,6 @@ copies and refuse to release a canonical index until the audit record is on the 
 replace the signer, its log and the witnesses' copies together. The anchor puts each new head of the chain where the
 host cannot reach afterwards: a CloudWatch Logs group in your AWS account.
 
-From drgate 1.1.0 the anchor comes with the Team plan: its tools are in the Pro add-on, which
-`drgate license activate` installs. Drgate 1.0.0, the release Manuscript 25 measured, still contains them.
-
 With `anchor=cwlogs` (and `witnesses=tls`), every episode, committed or drawn after its audit, does this before
 anything is released: its audit record goes onto the signer's chain, and the chain's new head (sequence, hash, previous
 hash, signature, episode) is appended to the log group. In `sync` mode the release waits for AWS to accept the head
@@ -61,12 +58,6 @@ The gate saves its signer chain (`audit_chain.json`: the signer's public key, th
 ## Remove
 
     drgate anchor remove --conf /var/lib/jg25/anchor.json [--keep-logs]
-
-`anchor status` and `anchor remove` work on every plan while the add-on is installed. Without it (for example after a
-Team plan ended and drgate removed the add-on), remove an anchor with drgate 1.0.0
-(its wheel is in [`releases/1.0.0/`](../releases/1.0.0/)), or in the AWS console:
-delete the CloudFront distribution and function, the IAM OpenID Connect provider, the roles `jg25-gate` and
-`jg25-reader`, the CloudWatch alarm and, unless you want to keep the record, the log group `/jg25/audit`.
 
 ## Stronger anchors
 

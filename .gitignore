@@ -14,20 +14,3 @@ deferred_reality/engine/jg/bin/
 # Local state
 .drgate/
 *.db
-
-# The Pro add-on, should drgate install it into a checkout: it must never be committed
-deferred_reality/engine/jg/.drgate-pro.json
-deferred_reality/engine/jg/pro_profiles.json
-deferred_reality/engine/jg/jgd.py
-deferred_reality/engine/jg/aws25/anchor.py
-deferred_reality/engine/jg/aws25/anchorcli.py
-deferred_reality/engine/jg/aws25/deploy_anchor.py
-deferred_reality/engine/jg/aws25/oidc.py
-deferred_reality/engine/jg/aws25/live_bedrock.py
-deferred_reality/engine/jg/aws25/judge_bedrock.py
-deferred_reality/engine/jg/aws25/providers.py
-deferred_reality/engine/jg/aws25/*_brief25.md
-
-# Node (the licence server in commercial/worker)
-node_modules/
-.wrangler/

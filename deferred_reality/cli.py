@@ -13,17 +13,7 @@
                                     the off-host audit anchor in the operator's AWS account (see docs/ANCHOR.md)
   drgate live-daemon MODE NAME OPTS the live-agent daemon (evaluation harness: shadow and fork games, honest episodes)
   jgt ...                           the live agents' tool (installed as its own command)
-  drgate license status | activate KEY-OR-TOKEN [--system] | refresh
-                                    the plan this machine is on; save a licence (checked offline); renew it
-  drgate version
-
-Plans: Community (noncommercial use) covers build, doctor, selftest, policy validate and the strict and balanced
-profiles, the gateway on SQLite and the self-repair loop on SQLite. Pro adds the throughput profile and the live
-evaluation harness; Team adds PostgreSQL (gateway and self-repair loop) and the off-host audit anchor; both start with a
-7-day free trial. The Pro and Team parts come in the Pro add-on, which `drgate license activate` and `refresh` install
-from the licence server. Before a paid command drgate renews a licence that runs out within two days, and when no
-licence on the machine is valid any more it removes the add-on. A licence is found from --license TOKEN, DRGATE_LICENSE, ~/.config/drgate/license.key or /etc/drgate/license.key; a command that
-needs a plan the licence does not cover, or the add-on when it is not installed, exits with status 3."""
+  drgate version"""
 import os, sys, subprocess, json, shutil, platform
 from . import __version__, ENGINE, JG
 def _engine_path():
@@ -114,75 +104,9 @@ def selftest(as_user=None):
     for k,v in out.items(): print('%-24s %s'%(k,' '.join('%s=%s'%(a,'ok' if b else 'FAIL') for a,b in v['result'].items())))
     if not ok: print(json.dumps({k:v['raw'] for k,v in out.items()},indent=1)[:4000])
     return 0 if ok else 1
-# ---------------------------------------------------------------- plans
-def _licence_module():
-    try:
-        import drgate_license as L; return L
-    except ImportError:
-        return None
-def _take_licence_flag(a):
-    """Remove --license TOKEN (or --license=TOKEN) from the arguments and return the token."""
-    for i,x in enumerate(a):
-        if x=='--license':
-            if i+1>=len(a): print('drgate: --license needs a token'); sys.exit(2)
-            t=a[i+1]; del a[i:i+2]; return t
-        if x.startswith('--license='): del a[i]; return x.split('=',1)[1]
-    return None
-def _gate(tier,feature):
-    """True if this machine's plan covers tier. Without the licence module, nothing is gated."""
-    L=_licence_module()
-    return True if L is None else L.require_tier(tier,feature)
-def _option(rest,name):
-    for i,x in enumerate(rest):
-        if x==name and i+1<len(rest): return rest[i+1]
-        if x.startswith(name+'='): return x.split('=',1)[1]
-    return None
-def _policy(path):
-    try:
-        with open(path) as f: return json.load(f) or {}
-    except Exception: return {}
-def _policy_uses_postgres(path): return (_policy(path).get('database') or {}).get('kind')=='postgres'
-def _policy_uses_anchor(path): return ((_policy(path).get('deferred') or {}).get('hardening') or {}).get('anchor')=='cwlogs'
-def _plan_needed(cmd,rest):
-    """(tier, feature) when a command needs more than Community, else None."""
-    if cmd=='policy' and rest[:1]==['expand'] and rest[1:2]==['throughput']: return 'pro','the throughput policy profile'
-    if cmd=='live-daemon': return 'pro','the live evaluation harness'
-    if cmd=='heal' and _option(rest,'--db')=='pg': return 'team','the self-repair loop on PostgreSQL'
-    if cmd=='serve' and _option(rest,'--policy-file') and _policy_uses_postgres(_option(rest,'--policy-file')):
-        return 'team','the gateway on PostgreSQL'
-    if cmd=='serve' and _option(rest,'--policy-file') and _policy_uses_anchor(_option(rest,'--policy-file')):
-        return 'team','the off-host audit anchor'
-    if cmd=='anchor':
-        # status and remove stay open on every plan: an anchor must always be removable from your AWS account
-        sub=next((x for x in rest if x in ('deploy','status','remove','verify','identity')),None)
-        if sub in ('deploy','verify','identity'): return 'team','the off-host audit anchor'
-    return None
-NEEDS_LICENCE=3
-def _addon_needed(cmd,rest):
-    """(file in the engine folder, feature) when a command runs a part of the Pro add-on, else None."""
-    if cmd=='policy' and rest[:1]==['expand'] and rest[1:2]==['throughput']: return 'pro_profiles.json','the throughput policy profile'
-    if cmd=='live-daemon': return 'jgd.py','the live evaluation harness'
-    if cmd=='anchor':
-        sub=next((x for x in rest if x in ('deploy','status','remove','verify','identity')),None)
-        return ('aws25/anchorcli.py' if sub in ('verify','identity') else 'aws25/deploy_anchor.py'),'the audit anchor tools'
-    if cmd=='serve' and _option(rest,'--policy-file') and _policy_uses_anchor(_option(rest,'--policy-file')): return 'aws25/anchor.py','the off-host audit anchor'
-    return None
-def _addon_missing(cmd,rest):
-    """True, after saying what to do, when the command needs the Pro add-on and it is not installed."""
-    need=_addon_needed(cmd,rest)
-    if not need or os.path.isfile(os.path.join(JG,need[0])): return False
-    sys.stderr.write('drgate: %s %s in the Pro add-on, which is not installed here.\n'
-                     '  With a Pro or Team licence, run: drgate license refresh   (with sudo if drgate is installed for all users)\n'
-                     % (need[1],'are' if need[1].endswith('tools') else 'is'))
-    if cmd=='anchor' and any(x in rest for x in ('status','remove')):
-        sys.stderr.write('  An anchor deployed with drgate 1.0.0 can also be removed with that release (releases/1.0.0) or in the\n'
-                         '  AWS console: see docs/ANCHOR.md.\n')
-    return True
 # ---------------------------------------------------------------- main
 def main(argv=None):
     a=list(sys.argv[1:] if argv is None else argv)
-    tok=_take_licence_flag(a)
-    if tok is not None and _licence_module() is not None: _licence_module().verifier.cli_token=tok
     if not a or a[0] in ('-h','--help','help'): print(__doc__); return 0
     cmd,rest=a[0],a[1:]
     if cmd=='version': print('deferred-reality',__version__,'engine',ENGINE); return 0
@@ -190,18 +114,6 @@ def main(argv=None):
     if cmd=='doctor': return doctor()
     if cmd=='selftest':
         u=rest[rest.index('--as')+1] if '--as' in rest else None; return selftest(u)
-    if cmd=='license':
-        L=_licence_module()
-        if L is None: print('drgate license: the licence module (drgate_license) is not installed'); return 1
-        return L.main(rest)
-    need=_plan_needed(cmd,rest)
-    if need:
-        L=_licence_module()
-        if L is not None: L.renew_if_due()             # a licence that runs out within two days is renewed first
-        if not _gate(*need):
-            if L is not None: L.remove_addon_if_lapsed()  # with no valid licence left, the Pro add-on goes too
-            return NEEDS_LICENCE
-    if _addon_missing(cmd,rest): return NEEDS_LICENCE
     if cmd=='policy':
         _engine_path(); return subprocess.call([sys.executable,os.path.join(JG,'pkg21.py')]+rest)
     if cmd=='serve':
@@ -211,7 +123,7 @@ def main(argv=None):
     if cmd=='anchor':
         sys.path.insert(0,os.path.join(JG,'aws25')); _engine_path()
         if rest and rest[0] in ('verify','identity'):
-            import anchorcli; return anchorcli.main(rest)
+            from . import anchorcli; return anchorcli.main(rest)
         import deploy_anchor; deploy_anchor.main(rest); return 0
     if cmd=='live-daemon':
         return subprocess.call([sys.executable,os.path.join(JG,'jgd.py')]+rest,cwd=JG)

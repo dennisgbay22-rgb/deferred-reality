@@ -5,6 +5,6 @@ fork; one fork, drawn after the audit, becomes real. A principal the gate distru
 shadow world whose effects never leave. The engine is the series' own code, shipped under engine/ and put on the import
 path by the drgate command; nothing it contains is installed as a top-level module."""
 import os
-__version__='1.1.0'
+__version__='1.0.0'
 ENGINE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'engine')
 JG=os.path.join(ENGINE,'jg')
