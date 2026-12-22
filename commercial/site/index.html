@@ -181,10 +181,10 @@ tfoot .btn { display: block; width: 100%; max-width: 12rem; margin-bottom: .5rem
 
   <main>
     <div class="notice" id="paid" hidden role="status">
-      <p><strong>Thank you.</strong> Your licence key arrives by e-mail. Then run
-        <code>drgate license activate YOUR-LICENCE-KEY</code> on the machine that runs the gate: it also installs the
-        Pro add-on. The key is also in the <a href="https://polar.sh/deferred-reality/portal">customer portal</a>, where
-        you can cancel a trial before it ends.</p>
+      <p><strong>Thank you.</strong> Your licence key is in your <a href="https://polar.sh/deferred-reality/portal">customer
+        portal</a>, which Polar's confirmation e-mail links to (or sign in there with the e-mail address you used). Then
+        run <code>drgate license activate YOUR-LICENCE-KEY</code> on the machine that runs the gate: it also installs the
+        Pro add-on. You can cancel a trial in the portal before it ends.</p>
     </div>
 
     <section class="hero">
@@ -317,8 +317,8 @@ sudo drgate selftest --as SOME_USER</code></pre>
     <section class="sec" id="licences" aria-labelledby="licences-h">
       <h2 id="licences-h">Licences</h2>
       <div class="body">
-        <p>After checkout you receive a licence key. <code>drgate license activate</code> exchanges it once for a
-          signed licence, which drgate checks offline from then on.</p>
+        <p>After checkout your licence key is in the customer portal. <code>drgate license activate</code> exchanges it
+          once for a signed licence, which drgate checks offline from then on.</p>
         <p>Plans renew monthly, and drgate renews its licence by itself before a Pro or Team command once it is due
           (or run <code>drgate license refresh</code>). A paid licence stays valid for seven days after the paid period
           ends; a trial ends with the trial. You can cancel at any time: the plan stays until the end of the period you
