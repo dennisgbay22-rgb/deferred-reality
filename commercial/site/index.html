@@ -299,12 +299,10 @@ sudo drgate selftest --as SOME_USER</code></pre>
                 <td></td>
                 <td><a class="btn" href="#install">Install free</a></td>
                 <td>
-                  <a class="btn btn-go" data-buy="pro-usd" href="mailto:dennisgbay22@gmail.com?subject=Deferred%20Reality%20Pro%20licence">E-mail to buy</a>
-                  <a class="btn btn-quiet" data-buy="pro-zar" href="#" hidden>Pay in rand</a>
+                  <a class="btn btn-go" data-buy="pro-usd" href="https://buy.polar.sh/polar_cl_bKAgTdHRrB9gRFIOs1HJu6AAhrxu8ocN9YDpV1ejQp0" aria-label="Start a 7-day free trial of Pro">Try free</a>
                 </td>
                 <td>
-                  <a class="btn btn-go" data-buy="team-usd" href="mailto:dennisgbay22@gmail.com?subject=Deferred%20Reality%20Team%20licence">E-mail to buy</a>
-                  <a class="btn btn-quiet" data-buy="team-zar" href="#" hidden>Pay in rand</a>
+                  <a class="btn btn-go" data-buy="team-usd" href="https://buy.polar.sh/polar_cl_UK5ePgfCN7U8Bjn6iJoUfPzfj3XYDXSQCXoBA28DlFE" aria-label="Start a 7-day free trial of Team">Try free</a>
                 </td>
               </tr>
             </tfoot>
@@ -363,20 +361,20 @@ sudo drgate selftest --as SOME_USER</code></pre>
 <script src="checkout.js"></script>
 <script>
 (function () {
-  // checkout.js holds the checkout links, so they change without touching this page
+  // the buttons carry the checkout links themselves, so people and AI tools see the same page; a link in
+  // checkout.js replaces a button's own, and a rand link there adds a rand button under it
   var CHECKOUT = window.DRGATE_CHECKOUT || {};
-  var NAMES = { pro: 'Pro', team: 'Team' };
-  Object.keys(NAMES).forEach(function (plan) {
+  ['pro', 'team'].forEach(function (plan) {
     var links = CHECKOUT[plan] || {};
     var usd = document.querySelector('[data-buy="' + plan + '-usd"]');
-    var zar = document.querySelector('[data-buy="' + plan + '-zar"]');
-    if (links.usd) {
-      usd.href = links.usd;
-      usd.textContent = 'Try free';
-      usd.setAttribute('aria-label', 'Start a 7-day free trial of ' + NAMES[plan]);
+    if (links.usd) usd.href = links.usd;
+    if (links.zar) {
+      var zar = document.createElement('a');
+      zar.className = 'btn btn-quiet';
+      zar.href = links.zar;
+      zar.textContent = 'Pay in rand';
+      usd.insertAdjacentElement('afterend', zar);
     }
-    else usd.setAttribute('aria-label', 'E-mail to buy ' + NAMES[plan]);
-    if (links.zar) { zar.href = links.zar; zar.hidden = false; }
   });
   // Polar's success link (?paid=1) and Paystack's redirect (which adds ?reference=) show the thank-you note
   var q = new URLSearchParams(location.search);
