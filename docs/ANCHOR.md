@@ -64,7 +64,7 @@ The gate saves its signer chain (`audit_chain.json`: the signer's public key, th
 
 `anchor status` and `anchor remove` work on every plan while the add-on is installed. Without it (for example after a
 Team plan ended and drgate removed the add-on), remove an anchor with drgate 1.0.0
-([releases/1.0.0](https://github.com/dennisgbay22-rgb/deferred-reality/releases/tag/1.0.0)), or in the AWS console:
+(its wheel is in [`releases/1.0.0/`](../releases/1.0.0/)), or in the AWS console:
 delete the CloudFront distribution and function, the IAM OpenID Connect provider, the roles `jg25-gate` and
 `jg25-reader`, the CloudWatch alarm and, unless you want to keep the record, the log group `/jg25/audit`.
 

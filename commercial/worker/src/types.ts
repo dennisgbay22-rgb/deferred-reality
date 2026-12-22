@@ -38,7 +38,7 @@ export interface Env {
   PENDING_HOURS?: string; // token life for a Polar key whose first subscription event has not arrived yet (default 24)
   FALLBACK_DAYS?: string; // token life when no period end is known yet (default 31)
   TEAM_SEATS?: string; // seats written in Team tokens (default 5)
-  ADDON_BASE_URL?: string; // where drgate-pro.json and drgate-pro.enc are published (a GitHub release)
+  ADDON_BASE_URL?: string; // where drgate-pro.json and drgate-pro.enc are published (the repository's addon branch)
 }
 
 export type PaidTier = 'pro' | 'team';
