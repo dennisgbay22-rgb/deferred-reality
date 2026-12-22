@@ -20,8 +20,9 @@ Paystack charge only a fee per sale.
 2. The provider pays the money out to the bank account you registered with it. Nothing in this repository handles money
    or bank details.
 3. The provider sends a signed webhook to the licence server, which records the subscription.
-4. The buyer gets a licence key. Polar e-mails it (a licence-key benefit on the product). For Paystack, the licence
-   server issues the key and you send it (see below).
+4. The buyer gets a licence key (a licence-key benefit on the product). With Polar it is in the customer portal,
+   which Polar's confirmation e-mail links to. For Paystack, the licence server issues the key and you send it (see
+   below).
 5. On the machine that runs the gate, `drgate license activate KEY` exchanges the key once for a signed licence and
    installs the Pro add-on, which holds the Pro and Team features. drgate checks the licence offline from then on, and
    renews it by itself before a paid command once it is due (`drgate license refresh` does it by hand). When a trial or
