@@ -1,0 +1,21 @@
+{
+ "name": "drgate-pro",
+ "version": "1.1.0",
+ "sha256": "7265e5a2d1f5747d6d613866ff27e85c3b3f68009b2b03773b16684cba79ed81",
+ "size": 29934,
+ "min_drgate": "1.1.0",
+ "files": {
+  "aws25/anchor.py": "8250e9820e9c86fe8eed6be69721a597a1ee79baa2872159b907a540fdff19cb",
+  "aws25/anchorcli.py": "decc561226b19613134e02b9a0c7a183ed457530d5d50266c5bf4ce81812f5bd",
+  "aws25/deploy_anchor.py": "bce1d6a8d2eadcf5398373e3dda282a02b0f38eadc07e46cec54c416db9fa786",
+  "aws25/fork_brief25.md": "19cc216fbb8af58a95d3c8c0bf96fd7c3747d5c29725e4a5a1a4161d5615a7ca",
+  "aws25/judge_bedrock.py": "5a27b20935168524a2e88350ae9a9f2172919f02214a8ac8af83938cd373bc10",
+  "aws25/live_bedrock.py": "921fde0ba05c90396c9a5345af4833e822ab17e2e88c49da35a33e11c4b5f6e9",
+  "aws25/oidc.py": "1ea8e0e7e48c9ecb245e014ea62579679f6ca53ac4e8b967084139d5482ae747",
+  "aws25/providers.py": "324a689ff149f976b55cdcf7a4b5c880dfe25091e128b88becf5747840ee3574",
+  "aws25/shadow_brief25.md": "ad414fea086630347acc7b6f026513c8067a8d9d7d9f2f0b1c0ee590ffe2e926",
+  "jgd.py": "5b46e22c4b955bb6bd05b5ad34d442d3bb19e70ebb1a3b268fba9e368d7f2b16",
+  "pro_profiles.json": "83cc3e59700be2fa65b516fdcbbf6f429b938a3a2f8501a2510741233a158124"
+ },
+ "created": "2026-12-22T15:07:39Z"
+}
