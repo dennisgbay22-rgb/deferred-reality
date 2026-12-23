@@ -15,6 +15,11 @@
   <a href="LICENCE.md"><img alt="licence: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/licence-PolyForm%20Noncommercial-00A0DC?style=flat-square"></a>
 </p>
 
+> **This research became [Rehearse](https://github.com/dennisgbay22-rgb/rehearse), the product you can install
+> today.** Everything your AI agent wants to change becomes one checklist, and only what you tick happens: for real,
+> in order, exactly once. See the [website](https://dennisgbay22-rgb.github.io/rehearse/) or try the
+> [live demo](https://dennisgbay22-rgb.github.io/rehearse/demo.html).
+
 **Deferred Reality is an execution gate for AI agents.** Your agent keeps its real tools (a shell, a database, HTTP,
 e-mail), but nothing it does reaches the real world until it has been judged.
 
