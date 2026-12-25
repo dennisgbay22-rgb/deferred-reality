@@ -213,8 +213,7 @@ and has no dedicated funding. Further development, hardening and production feat
 
 - **Research and other noncommercial use** is free under the [licence](#licence).
 - **Commercial use** needs a separate licence, available on request.
-- **Contributions, collaboration and grant support** are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), or write to
-  [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com).
+- **Grant support** is welcome: write to [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com).
 
 ## The research behind it
 
@@ -274,8 +273,8 @@ Required Notice: Copyright 2026, Dennis Norman Brown, (https://github.com/dennis
 
 ## Contact
 
-Dennis Norman Brown: [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com), for licensing, collaboration or
-questions. Please report security problems privately, as [SECURITY.md](SECURITY.md) describes.
+Dennis Norman Brown: [dennisgbay22@gmail.com](mailto:dennisgbay22@gmail.com), for licensing or questions. Please
+report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
 ---
 
